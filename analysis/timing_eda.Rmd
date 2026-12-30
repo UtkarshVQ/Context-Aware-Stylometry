@@ -1,0 +1,68 @@
+---
+title: "Timing targets and model results"
+subtitle: "R audit of the GrooveTransformer rebuild"
+output:
+  html_document:
+    toc: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+library(ggplot2)
+library(dplyr)
+```
+
+This replaces the original demo. That version converted z-scores back to milliseconds with the logged mean and
+SD, so it always returned those same two numbers. This one reads deviations in raw milliseconds.
+
+Run `python scripts/export_r.py` first. `note_sample.csv` holds 30,000 randomly chosen notes per track.
+
+## Two definitions of timing deviation
+
+- **grid**: distance to a 31.25 ms grid on the MIDI file's nominal 120 BPM clock (the original definition, as inferred).
+- **score**: distance to a smooth tempo curve through note-aligned score positions.
+
+```{r stats}
+notes <- read.csv("note_sample.csv")
+kurt <- function(x) mean((x - mean(x))^4) / mean((x - mean(x))^2)^2 - 3
+notes %>% group_by(track) %>%
+  summarise(n = n(), mean_ms = mean(timing_ms), sd_ms = sd(timing_ms),
+            zero_mae_ms = mean(abs(timing_ms)), excess_kurtosis = kurt(timing_ms))
+```
+
+A uniform distribution 31.25 ms wide has SD `r round(31.25 / sqrt(12), 2)` ms, zero-prediction MAE
+`r 31.25 / 4` ms and excess kurtosis -1.2.
+
+```{r densities, fig.width=9, fig.height=4}
+ggplot(notes, aes(timing_ms)) +
+  geom_histogram(bins = 80, fill = "#257de0") +
+  facet_wrap(~track, scales = "free") +
+  labs(x = "Timing deviation (ms)", y = "Notes") +
+  theme_minimal(base_size = 13)
+```
+
+```{r uniform-test}
+g <- notes$timing_ms[notes$track == "grid"]
+# Kolmogorov-Smirnov distance to the uniform distribution (0 = identical)
+max(abs(ecdf(g)(sort(g)) - punif(sort(g), -15.625, 15.625)))
+```
+
+## Splits
+
+No composition group may appear in more than one split.
+
+```{r splits}
+leaks <- notes %>% distinct(track, composition_group, split) %>% count(track, composition_group) %>% filter(n > 1)
+stopifnot(nrow(leaks) == 0)
+```
+
+## Results by seed
+
+```{r results}
+runs <- read.csv("runs.csv")
+runs %>% group_by(track, run) %>%
+  summarise(seeds = n(), timing = mean(timing_mae), timing_sd = sd(timing_mae),
+            velocity = mean(velocity_mae), velocity_sd = sd(velocity_mae), .groups = "drop") %>%
+  arrange(track, velocity) %>% knitr::kable(digits = 3)
+```
