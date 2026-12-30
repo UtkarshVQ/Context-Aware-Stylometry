@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piano listening test</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--ink:#1d1c1a;--mute:#66635c;--line:#dedbd3;--acc:#1f5fae;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#20201d;--ink:#eeece6;--mute:#a5a29a;--line:#3a3934;--acc:#7fb2ef;--on:#10151c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 12px}
+p{margin:0 0 14px;max-width:62ch}
+.mute{color:var(--mute);font-size:.92rem}
+.clip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px;display:grid;grid-template-columns:auto 1fr 3.2em;gap:6px 16px;align-items:center}
+.clip label{grid-column:2;font-size:.92rem;color:var(--mute)}
+.clip button{grid-row:1/3;min-width:96px}
+.clip input{grid-column:2;width:100%;accent-color:var(--acc);height:28px;margin:0}
+.clip output{grid-column:3;grid-row:2;text-align:right;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin:0 0 8px}
+button{font:inherit;padding:10px 16px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.playing{border-color:var(--acc)}
+select{font:inherit;padding:8px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:block;margin:4px 0 16px;max-width:100%}
+progress{width:100%;height:6px;accent-color:var(--acc);margin:0 0 20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+@media (max-width:480px){.clip{grid-template-columns:1fr 3.2em}.clip button{grid-row:auto;grid-column:1/3}.clip label{grid-column:1/3}.clip input{grid-column:1}.clip output{grid-row:auto;grid-column:2}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="trials.js"></script>
+<script>
+"use strict";
+const KEY = "piano-listening-v1", app = document.getElementById("app");
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let mem = null;
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return mem; } };
+const save = () => { mem = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+let S = load(), audio = null;
+const known = new Set(TRIALS.flatMap(t => t.clips));
+if (S && !S.trials.every(t => t.clips.every(c => known.has(c)))) S = null;   // clips were re-rendered
+
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function stop() { if (audio) { audio.pause(); audio = null; } document.querySelectorAll(".clip").forEach(c => { c.classList.remove("playing"); const b = c.querySelector("button"); b.textContent = b.dataset.play; }); }
+
+function intro() {
+  const exp = el("select", { id: "exp" });
+  [["", "Choose one"], ["none", "I don't play an instrument"], ["some", "I play or have played"], ["pro", "I am a trained or working musician"]].forEach(([v, t]) => exp.append(el("option", { value: v, textContent: t })));
+  const go = el("button", { className: "main", textContent: "Start", disabled: true });
+  exp.onchange = () => go.disabled = !exp.value;
+  go.onclick = () => {
+    S = { id: Math.random().toString(16).slice(2, 10), experience: exp.value, started: new Date().toISOString(), at: 0,
+          trials: shuffle(TRIALS).map(t => ({ trial: t.trial, clips: shuffle(t.clips), ratings: {}, plays: {} })) };
+    save(); trial();
+  };
+  app.replaceChildren(el("h1", { textContent: "How human does this piano playing sound?" }),
+    el("p", { textContent: `You will hear ${TRIALS.length} short piano excerpts. Each comes in ${TRIALS[0].clips.length} versions with the same notes but different timing and loudness from note to note.` }),
+    el("p", { textContent: "Rate how much each version sounds like a person playing. Some versions may sound almost the same, and equal ratings are fine." }),
+    el("p", { textContent: "It takes about 15 minutes. Use headphones, in a quiet place. You can stop and return later in this browser." }),
+    el("p", { className: "mute", textContent: "Your ratings stay on this device until you save the results file at the end. No name or contact details are asked for." }),
+    el("label", { htmlFor: "exp", textContent: "Your experience with music" }), exp, go);
+}
+
+function trial() {
+  stop();
+  if (S.at >= S.trials.length) return done();
+  const t = S.trials[S.at], n = t.clips.length;
+  const next = el("button", { className: "main", textContent: S.at + 1 < S.trials.length ? "Next excerpt" : "Finish" });
+  const note = el("span", { className: "mute" });
+  note.setAttribute("role", "status");
+  const check = () => {
+    const left = t.clips.filter(c => !t.plays[c] || t.ratings[c] === undefined).length;
+    next.disabled = left > 0;
+    note.textContent = left ? `Play to the end and rate all ${n} versions to continue. ${left} left.` : "";
+  };
+  const cards = t.clips.map((c, i) => {
+    const name = "Version " + "ABCDEFGH"[i], play = "Play " + "ABCDEFGH"[i];
+    const b = el("button", { textContent: play }); b.dataset.play = play;
+    const out = el("output", { textContent: t.ratings[c] ?? "-" });
+    const r = el("input", { type: "range", min: 0, max: 100, step: 1, value: t.ratings[c] ?? 50, id: "r" + i });
+    const rate = () => { t.ratings[c] = +r.value; out.textContent = r.value; save(); check(); };
+    r.oninput = rate; r.onclick = rate;
+    r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rate(); } };
+    const card = el("div", { className: "clip" }, b, el("label", { htmlFor: "r" + i, textContent: name }), r, out);
+    b.onclick = () => {
+      const was = card.classList.contains("playing"); stop(); if (was) return;
+      const a = audio = new Audio("clips/" + c + ".mp3");
+      card.classList.add("playing"); b.textContent = "Stop";
+      a.onended = () => { t.plays[c] = (t.plays[c] || 0) + 1; save(); if (audio === a) stop(); check(); };
+      const fail = () => { if (audio === a) { stop(); note.textContent = "This clip could not be played. Check that the clips folder is next to this page."; } };
+      a.onerror = fail; a.play().catch(fail);
+    };
+    return card;
+  });
+  next.onclick = () => { S.at++; if (S.at >= S.trials.length) S.finished = new Date().toISOString(); save(); trial(); window.scrollTo(0, 0); };
+  const bar = el("progress", { max: S.trials.length, value: S.at }); bar.setAttribute("aria-label", "Progress");
+  app.replaceChildren(el("h1", { textContent: `Excerpt ${S.at + 1} of ${S.trials.length}` }), bar,
+    el("p", { textContent: "How much does each version sound like a person playing?" }),
+    el("div", { className: "ends" }, el("span", { textContent: "0: like a machine" }), el("span", { textContent: "100: like a person" })),
+    ...cards, el("div", { className: "row" }, next, note));
+  check();
+}
+
+function done() {
+  const text = JSON.stringify(S, null, 1);
+  const a = el("button", { className: "main", textContent: "Save results file" });
+  a.onclick = () => { const u = URL.createObjectURL(new Blob([text], { type: "application/json" })); el("a", { href: u, download: `ratings_${S.id}.json` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+  const again = el("button", { textContent: "Start over for a new listener" });
+  again.onclick = () => { if (confirm("Delete these ratings from this browser? Save the results file first.")) { S = null; try { localStorage.removeItem(KEY); } catch {} intro(); } };
+  app.replaceChildren(el("h1", { textContent: "Thank you, that's everything" }),
+    el("p", { textContent: "Save the results file and send it to the person who asked you to take the test." }),
+    el("div", { className: "row" }, a, again));
+}
+S ? trial() : intro();
+</script>
+</body>
+</html>
