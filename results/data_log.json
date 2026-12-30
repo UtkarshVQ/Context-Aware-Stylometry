@@ -1,0 +1,68 @@
+{
+ "maestro_files": 1276,
+ "asap_maestro_rows": 519,
+ "asap_not_in_v3": 0,
+ "asap_robust": 421,
+ "score_failures": {},
+ "score_too_short": 0,
+ "distinct_titles": 856,
+ "groups_metadata_only": 488,
+ "groups_final": 334,
+ "content_pairs": 3582,
+ "content_pairs_missed_by_metadata": 854,
+ "largest_group_files": 96,
+ "official_split_cross_pairs": 53,
+ "our_split_cross_pairs": 0,
+ "grid_notes": {
+  "test": 1073599,
+  "train": 5110957,
+  "val": 855607
+ },
+ "grid_files": {
+  "train": 893,
+  "test": 197,
+  "val": 186
+ },
+ "score_notes": {
+  "test": 166673,
+  "train": 777401,
+  "val": 161812
+ },
+ "score_perfs": {
+  "train": 290,
+  "val": 71,
+  "test": 60
+ },
+ "score_pieces": {
+  "test": 21,
+  "train": 93,
+  "val": 30
+ },
+ "score_groups": {
+  "test": 13,
+  "train": 43,
+  "val": 18
+ },
+ "score_matched": 1116883,
+ "score_kept": 1105886,
+ "score_target_stats": {
+  "1.5": {
+   "sd_ms": 61.465668306878385,
+   "mean_ms": -0.6208013746365941,
+   "zero_mae_ms": 34.406934897579745,
+   "excess_kurtosis": 13.055713723793168
+  },
+  "0.75": {
+   "sd_ms": 44.05353382202234,
+   "mean_ms": -0.050158793245355646,
+   "zero_mae_ms": 23.407112792552425,
+   "excess_kurtosis": 24.615253709851455
+  },
+  "3.0": {
+   "sd_ms": 87.85024849921425,
+   "mean_ms": -1.883238608277181,
+   "zero_mae_ms": 52.32525420689193,
+   "excess_kurtosis": 6.656815061211743
+  }
+ }
+}

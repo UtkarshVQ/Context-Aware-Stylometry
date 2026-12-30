@@ -1,0 +1,444 @@
+a,b,shared,official_split
+Frédéric Chopin: Sonata No. 3,"Frédéric Chopin: Sonata No. 3 in B Minor, Op. 58 (Complete)",1425,train/train
+"Frédéric Chopin: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""","Ludwig van Beethoven: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",1183,validation/validation
+Franz Schubert: Sonata in A D961,"Franz Schubert: Sonata in A Major, D959",1177,train/train
+"Wolfgang Amadeus Mozart: Sonata in F Major, K533",Wolfgang Amadeus Mozart: Sonata in F,1167,validation/validation
+Frédéric Chopin: Sonata No. 3,"Frédéric Chopin: Sonata No. 3 in B Minor, Op. 58",1140,train/train
+Robert Schumann: Kreisleriana,"Robert Schumann: Kreisleriana, Op. 16 (Complete)",1136,train/train
+"Domenico Scarlatti: Sonata in D Major, K. 576","Wolfgang Amadeus Mozart: Sonata in D Major, K. 576 (Complete)",1098,train/train
+"Ludwig van Beethoven: Eroica Variations, Op. 35","Frédéric Chopin: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",1080,validation/validation
+"Frédéric Chopin: Sonata in B Minor, Op. 58",Frédéric Chopin: Sonata No. 3,1077,train/train
+César Franck: Prel./Chor./Fug.,"César Franck: Prelude, Choral et Fugue",1059,validation/validation
+"Ludwig van Beethoven: 15 Variations and Fugue in Eb on an Original Theme ('Eroica Variations'), Op.35","Frédéric Chopin: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",1042,validation/validation
+Franz Schubert: Sonata in A D961,"Franz Schubert: Sonata in A Major, D. 959 (Complete)",1040,train/train
+Wolfgang Amadeus Mozart: Sonata in F,"Wolfgang Amadeus Mozart: Sonata in F Major, K533/K494",868,validation/validation
+"Domenico Scarlatti: Sonata in D Major, K. 576",Wolfgang Amadeus Mozart: Sonata in D Major K576,850,train/train
+Robert Schumann: Kreisleriana,"Robert Schumann: Kreisleriana, Op. 16 (1st edition) (Complete)",834,train/train
+Robert Schumann: Kreisleriana,"Robert Schumann: Kreisleriana, Op. 16",826,train/train
+Franz Liszt: Sonata in B Min.,"Franz Liszt: Sonata in B Minor, S. 178",821,train/train
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: Preludes, Book II, L 123 (Complete)",768,train/train
+Franz Liszt: Sonata in B Min.,"Franz Liszt: Sonata In B Minor, S. 178",766,train/train
+Frédéric Chopin: Sonata 3 Op. 58,Frédéric Chopin: Sonata No. 3,750,train/train
+Claude Debussy: Jardins sous la pluie from Estampes,Claude Debussy: Estampes (Complete),663,test/test
+"Wolfgang Amadeus Mozart: Twelve Variations, K179 (189a)",Johann Christian Fischer / Wolfgang Amadeus Mozart: 12 Variations on a Theme from a Menuet by Fischer,651,train/train
+Franz Schubert: Sonata in A D962,"Franz Schubert: Sonata in A Major, D. 959 (Complete)",632,train/train
+Franz Schubert: Sonata in A D961,Franz Schubert: Sonata in A D962,630,train/train
+"Johann Sebastian Bach: Prelude from English Suite No. 6 in D Minor, BWV 811",Johann Sebastian Bach: Prelude from the English Suite No. 6,628,train/train
+Franz Liszt: Tarantella from Annees de Pelerinage 2eme Annee,Franz Liszt: Tarantella,623,train/train
+Robert Schumann: Symphonic Etudes,Robert Schumann: Symphonic Etudes Op. 13 (with Posthumous variations),610,train/train
+Franz Liszt: Tarantella from Annees de Pelerinage 2eme Annee,"Franz Liszt: Venezia e Napoli, S. 162",607,train/train
+"Franz Liszt: Venezia e Napoli, S.162 (Complete)",Franz Liszt: Tarantella,602,train/train
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Concert Suite from the Ballet Nutcracker,Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Nutcracker Suite,599,train/train
+"Franz Schubert: Sonata in B-flat Major, D960",Franz Schubert: Sonata in B-flat Major D. 963,595,train/train
+Franz Schubert: Son. in Bb D.962,"Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",584,train/train
+"Johann Sebastian Bach: Prelude from the English Suite No. 6 in D Minor, BWV 811",Johann Sebastian Bach: Prelude from the English Suite No. 6,576,train/train
+"Franz Liszt: Tarantella, Venezia e Napoli in G Minor, S.159","Franz Liszt: Venezia e Napoli, S. 162",576,train/train
+Modest Mussorgsky: Pictures at an E,Modest Mussorgsky: Pictures at an Exhibition,574,train/train
+Franz Liszt: Tarantella from Annees de Pelerinage 2eme Annee,"Franz Liszt: Venezia e Napoli, S.162 (Complete)",574,train/train
+Franz Liszt: Tarantella,"Franz Liszt: Venezia e Napoli, S. 162",568,train/train
+Franz Schubert: Wanderer Fantasy,"Franz Schubert: Fantasia in C Major, ""Wanderer"", D. 760",552,test/test
+"Franz Liszt: Venezia e Napoli, S.162 (Complete)","Franz Liszt: Tarantella, Venezia e Napoli in G Minor, S.159",550,train/train
+Robert Schumann: Symphonic Etudes,"Robert Schumann: Symphonic Etudes, Op. 13 (with Posthumous Etudes)",535,train/train
+"Joseph Haydn: Sonata in C Minor, First Movement","Joseph Haydn: Sonata in C Minor, Hob. XVI:20, 1st mov.",523,test/test
+Franz Liszt: Tarantella from Annees de Pelerinage 2eme Annee,"Franz Liszt: Tarantella, Venezia e Napoli in G Minor, S.159",519,train/train
+Franz Liszt: Venezia e Napoli,Franz Liszt: Tarantella,511,train/train
+Franz Schubert: Sonata in A D962,Franz Schubert: Sonata in A D961,495,train/train
+Franz Liszt: Hungarian Rhapsody No. 9,"Franz Liszt: Hungarian Rhapsody No. 9 in E-flat Major, S. 244",493,test/test
+Franz Liszt: Tarantella from Annees de Pelerinage 2eme Annee,Franz Liszt: Venezia e Napoli,491,train/train
+Franz Liszt: Rhapsody Esp.,Franz Liszt: Rhapsodie Espagnole,487,train/train
+"Franz Schubert: Sonata in B-flat Major, D. 963","Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",481,train/train
+Franz Liszt: Venezia e Napoli,"Franz Liszt: Tarantella, Venezia e Napoli in G Minor, S.159",478,train/train
+"Claude Debussy: Images, Book I","Claude Debussy: Images Book 1 (Complete), L 110",473,train/train
+"Johannes Brahms: Variations on a Theme by Paganini, Op. 35, Volumes 1 & 2",Johannes Brahms: Variations on a theme by Paganini (Books I & II),471,train/train
+Frédéric Chopin: Sonata No. 3,"Frédéric Chopin: Sonata No. 3 in B Minor, Op. 58, 1st mov.",465,train/train
+Franz Liszt: Tarantella,"Franz Liszt: Tarantella, Venezia e Napoli in G Minor, S.159",463,train/train
+Franz Liszt: Rhapsodie Espagnole,Franz Liszt: Spanish Rhapsody,458,train/train
+Robert Schumann: Sonata F# Minor,"Robert Schumann: Sonata No. 1 in F-sharp Minor, Op. 11",457,train/train
+Claude Debussy: Bruyeres,"Claude Debussy: Preludes, Book II, L 123 (Complete)",455,train/train
+Franz Liszt: Rhapsody Esp.,"Franz Liszt: Rhapsodie Espagnole, S.254",453,train/train
+Modest Mussorgsky: Pictures at an Exhibition,Modest Mussorgsky: Pictures at an E,444,train/train
+"Franz Schubert: Sonata in B-flat Major, D960",Franz Schubert: Son. in Bb D.962,440,train/train
+Franz Liszt: Tarantella from Annees de Pelerinage 2eme Annee,"Franz Liszt: Tarantella, S. 162 No. 3 from Venezia e Napoli",439,train/train
+"Johann Sebastian Bach / Ferruccio Busoni: Chaconne in D Minor, BWV 1004",Johann Sebastian Bach / Ferruccio Busoni: Chaconne in D Minor,437,train/train
+Franz Schubert: Son. in Bb D.962,"Franz Schubert: Sonata in B-flat Major, D960",430,train/train
+Franz Schubert: Son. in Bb D.962,"Franz Schubert: Sonata in B-flat Major, D. 963",428,train/train
+"Franz Liszt: Tarantella, S. 162 No. 3 from Venezia e Napoli",Franz Liszt: Tarantella,420,train/train
+Franz Schubert: Sonata in A D962,"Franz Schubert: Sonata in A Major, D959",416,train/train
+"Franz Schubert: Sonata in B-flat Major, D960","Franz Schubert: Sonata in B-flat Major, D. 963",416,train/train
+Johannes Brahms: Variations on a theme by Paganini (Books I & II),"Johannes Brahms: Paganini Variations, Op. 35 Books I and II",410,train/train
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Sonata in C Minor, D. 961",408,train/train
+"Claude Debussy: ""Images"", Series I","Claude Debussy: Images Book 1 (Complete), L 110",405,train/train
+"Franz Schubert: Sonata in C  Minor, D. 961","Franz Schubert: Sonata in C Minor, D958",402,train/train
+"Franz Liszt: Tarantella, S. 162 No. 3 from Venezia e Napoli","Franz Liszt: Tarantella, Venezia e Napoli in G Minor, S.159",402,train/train
+"Claude Debussy: Images, Book I","Claude Debussy: ""Images"", Series I",401,train/train
+Franz Liszt: Rhapsodie Espagnole,"Franz Liszt: Rhapsodie Espagnole, S.254",399,train/train
+Robert Schumann: Sonata F# Minor,"Robert Schumann: Sonata No. 1 in F-Sharp Minor, Op. 11 (Complete)",395,train/train
+Franz Schubert: Son. in Bb D.962,Franz Schubert: Sonata in B-flat Major D. 963,393,train/train
+"Franz Liszt: Concert Etude ""La Leggierezza""","Franz Liszt: Concert Etude No. 2 La Leggierezza, S. 144",393,train/train
+"Claude Debussy: Prelude No. 24 ""Fireworks""","Claude Debussy: Preludes Book II: “Feux d'artifice,” L 123, No. 12",385,train/train
+Frédéric Chopin: Sonata No. 3,"Frédéric Chopin: Sonata No. 3 in B Minor, Op. 58, I. Allegro maestoso",383,train/train
+Franz Liszt: Spanish Rhapsody,Franz Liszt: Rhapsody Esp.,379,train/train
+Franz Liszt: Rhapsody Esp.,"Franz Liszt: Rhapsodie Espagnole, S. 254",377,train/train
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Sonata in C  Minor, D. 961",374,train/train
+Robert Schumann: Symphonic Etudes,Robert Schumann: Symphonic Etudes Op. 13,373,train/train
+"Franz Liszt: Concert Etude ""La Leggierezza""","Franz Liszt: Trois Etudes de Concert ""La leggierezza"", S.144",372,train/train
+Johann Sebastian Bach / Ferruccio Busoni: Chaconne BWV1004,Johann Sebastian Bach / Ferruccio Busoni: Chaconne in D Minor,366,train/train
+Franz Liszt: Rhapsodie Espagnole,Franz Liszt: Rhapsodie Espagnole S.254,364,train/train
+Johannes Brahms: Sonata No. 1,"Johannes Brahms: Sonata No. 1 in C Major, Op. 1",363,validation/validation
+Franz Liszt: Spanish Rhapsody,"Franz Liszt: Rhapsodie Espagnole, S.254",359,train/train
+Franz Liszt: Rhapsody Esp.,Franz Liszt: Spanish Rhapsody,358,train/train
+Franz Schubert: Sonata in B-flat Major D. 963,"Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",358,train/train
+Robert Schumann: Symphonic Etudes,"Robert Schumann: Symphonic Etudes, Op. 13",357,train/train
+Franz Schubert: Sonata in A D960,"Franz Schubert: Sonata in A Major, D. 959 (Complete)",357,train/train
+"Franz Liszt: Tarantella, S. 162 No. 3 from Venezia e Napoli",Franz Liszt: Venezia e Napoli,357,train/train
+"Claude Debussy: Prelude No. 24 ""Fireworks""","Claude Debussy: Preludes, Book II, L 123 (Complete)",352,train/train
+Franz Liszt: Spanish Rhapsody,Franz Liszt: Rhapsodie Espagnole,346,train/train
+Alexander Scriabin: Sonata No. 2,"Alexander Scriabin: Sonata No. 2 in G-sharp Minor, Op. 19",345,train/train
+Claude Debussy: Bruyeres,Claude Debussy: PreludesBII/7-12,345,train/train
+Franz Schubert: Sonata in B-flat Major D. 963,"Franz Schubert: Sonata in B-flat Major, D960",342,train/train
+Claude Debussy: Feux d'artifice,"Claude Debussy: Prelude No. 24 ""Fireworks""",339,train/train
+"Franz Liszt: Concert Etude ""Un Sospiro""","Franz Liszt: Concert Etude No. 3 in D-flat Major, ""Un Sospiro"", S. 144/3",338,train/train
+Franz Schubert: Sonata in A D960,"Franz Schubert: Sonata in A Major, D959",337,train/train
+"Franz Liszt: ""La Campanella""","Franz Liszt: Grandes ètudes de Paganini No. 3 La Campanella, S. 141",337,train/train
+Franz Liszt: Mephisto Waltz No. 1,"Franz Liszt: Mephisto Waltz No. 1, S.514",336,train/train
+"Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor, Op. 36",Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,336,train/train
+"Johann Sebastian Bach: Prelude from the English Suite No. 1 in A Major, BWV 806","Johann Sebastian Bach: English Suite in A Minor, BWV 807",334,train/train
+Claude Debussy: Feux d'artifice,"Claude Debussy: Preludes, Book II, L 123 (Complete)",334,train/train
+Franz Liszt: Mephisto Waltz No. 1,Franz Liszt: Mephisto Waltz,330,train/train
+"Franz Schubert: Sonata in C Minor, D. 961","Franz Schubert: Sonata in C Minor, D. 958 (Complete)",330,train/train
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: Prelude No. 24 ""Fireworks""",329,train/train
+"Johann Sebastian Bach: Prelude and Fugue in A Minor, WTC II,  BWV 889","Johann Sebastian Bach: Prelude and Fugue in A Minor, WTC II, BWV 847",328,train/train
+Charles Gounod / Franz Liszt: Faust Waltz,"Franz Liszt: Valse de l'opera Faust de Charles Gounod, S.407",325,train/train
+Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,"Sergei Rachmaninoff: Sonata in B-flat Minor, Op.36",324,train/train
+Franz Liszt: Rhapsody Esp.,Franz Liszt: Rhapsodie Espagnole S.254,322,train/train
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: Preludes Book II: “Feux d'artifice,” L 123, No. 12",320,train/train
+Franz Liszt: Rhapsodie Espagnole,"Franz Liszt: Rhapsodie Espagnole, S. 254",318,train/train
+"Franz Schubert: Sonata in C Minor, D. 961","Franz Schubert: Sonata in C Minor, D958",317,train/train
+"Franz Liszt: Concert Etude No. 2, ""La Leggierezza"", S. 144/2","Franz Liszt: Concert Etude ""La Leggierezza""",314,train/train
+Franz Liszt: Venezia e Napoli,"Franz Liszt: Venezia e Napoli, S.162 (Complete)",312,train/train
+"Johann Sebastian Bach: Prelude from the English Suite No. 1 in A Major, BWV 806","Johann Sebastian Bach: English Suite No. 2  in A Minor, BWV 807, I. Prelude",311,train/train
+"Franz Schubert: Sonata in B-flat Major, D. 963","Franz Schubert: Sonata in B-flat Major, D960",310,train/train
+Franz Liszt: Spanish Rhapsody,"Franz Liszt: Rhapsodie Espagnole, S. 254",310,train/train
+"Franz Liszt: Concert Etude ""La Leggierezza""","Franz Liszt: Concert Etude No. 2, “La leggierezza"", S. 144",309,train/train
+"Franz Liszt: ""La Campanella""","Franz Liszt: Grandes études de Paganini, No. 3 ""La campanella"", S.141/3",306,train/train
+"Johann Sebastian Bach: Prelude and Fugue in A Minor, WTC II, BWV 847","Johann Sebastian Bach: Prelude and Fugue in A Minor, WTC II, BWV 889",306,train/train
+"Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor, Opus 36",Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,305,train/train
+Claude Debussy: Three Etudes,"Claude Debussy: Etude ""Pour le arpeges composes""",302,train/train
+"Frédéric Chopin: Sonata No. 3 in B Minor, Op. 58",Frédéric Chopin: Sonata No. 3,301,train/train
+Claude Debussy: Image (Book II),Claude Debussy: Images Book II,297,train/train
+"Wolfgang Amadeus Mozart: Sonata in D Major, K 576, First Movement","Domenico Scarlatti: Sonata in D Major, K. 576",296,train/train
+Franz Liszt: Mephisto-Waltz No. 1,"Franz Liszt: Mephisto Waltz No. 1, S.514",294,train/train
+Claude Debussy: Feux d'artifice,"Claude Debussy: Preludes Book II: “Feux d'artifice,” L 123, No. 12",292,train/train
+Franz Liszt: Mephisto Waltz,"Franz Liszt: Mephisto Waltz No. 1, S.514",291,train/train
+Claude Debussy: L'Isle Joyeuse,"Claude Debussy: L'isle joyeuse, L. 106",291,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in C-Sharp Major, WTC I, BWV 848",290,train/train
+Franz Schubert: Sonata in A Min.,"Franz Schubert: Sonata in A Minor, D845",290,train/train
+Franz Liszt: Rem. of Don Juan,"Franz Liszt: Réminiscences de Don Juan, S.418",289,test/test
+"Franz Schubert: Sonata in C  Minor, D. 961","Franz Schubert: Sonata in C Minor, D. 958 (Complete)",282,train/train
+Franz Liszt: Dante Sonata,"Franz Liszt: Après une lecture de Dante: Fantasia quasi Sonata, S.161, No. 7",279,train/train
+Claude Debussy: L'isle joyeuse,"Claude Debussy: L'isle joyeuse, L. 106",278,train/train
+Claude Debussy: PreludesBII/7-12,Claude Debussy: Feux d'artifice,275,train/train
+"Johann Sebastian Bach: Prelude and Fugue in A Minor, WTC II, BWV 889","Johann Sebastian Bach: Prelude and Fugue in A Minor, WTC II, BWV 847",273,train/train
+Frédéric Chopin: Polonaise-Fantasie,Frédéric Chopin: Polonaise-Fantasie Op. 61,272,test/test
+Giuseppe Verdi / Franz Liszt: Rigoletto Parap.,Franz Liszt: Rigoletto Paraphrase,272,train/train
+"Claude Debussy: Preludes No. 2, 6, 12","Claude Debussy: Preludes Book II: “Feux d'artifice,” L 123, No. 12",271,train/train
+Frédéric Chopin: Polonaise-Fantasie,"Frédéric Chopin: Polonaise-Fantasie, Op. 61",267,test/test
+"Franz Liszt: ""La Campanella""","Franz Liszt: Paganini Etude No. 3, S. 141/3 ""La Campanella""",262,train/train
+Frédéric Chopin: Nocturne in Db,Frédéric Chopin: Nocturne Op. 27 No. 2 in D-flat Major,262,validation/validation
+"Johann Sebastian Bach: Prelude and Fugue in F Major, WTC II","Johann Sebastian Bach: Prelude and Fugue in F Major, WTC II, BWV 880",257,train/train
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Nutcracker Suite,"Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Intermezzo from ""Nutcracker Suite""",254,train/train
+"Claude Debussy: Preludes No. 2, 6, 12",Claude Debussy: PreludesBII/7-12,251,train/train
+"Claude Debussy: Images, Book I, ""Reflets dans l'eau""","Claude Debussy: Images Book 1 (Complete), L 110",251,train/train
+"Leoš Janáček: In the Mists, I. Andante  ",Leoš Janáček: In the Mists,251,train/train
+"Franz Liszt: ""La Campanella""","Franz Liszt: Grandes Etudes de Paganini, S. 141",247,train/train
+Claude Debussy: Image (Book II),"Claude Debussy: Images, Book II",247,train/train
+Franz Schubert: Sonata in A Min.,"Franz Schubert: Sonata in A Minor, D. 845",246,train/train
+"Claude Debussy: Preludes No. 2, 6, 12","Claude Debussy: Prelude No. 24 ""Fireworks""",245,train/train
+Johann Sebastian Bach: Partita No. 6 in E Minor,"Johann Sebastian Bach: Toccata from Partita No. 6 in E Minor, Missing Opening!!!!",244,train/train
+Claude Debussy: Bruyeres,"Claude Debussy: Prelude No. 24 ""Fireworks""",239,train/train
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Concert Suite from the Ballet Nutcracker,"Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Intermezzo from ""Nutcracker Suite""",238,train/train
+Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,"Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor, Op.36",235,train/train
+Giuseppe Verdi / Franz Liszt: Rigoletto Parap.,"Franz Liszt: Rigoletto Paraphrase, S. 434",233,train/train
+Franz Liszt: Dante Sonata,"Franz Liszt: Aprés une lecture de Dante: Fantasia quasi Sonata, S.161, No. 7",232,train/train
+Franz Liszt: Mephisto Waltz,Franz Liszt: Mephisto-Waltz No. 1,232,train/train
+"Claude Debussy: Preludes No. 2, 6, 12",Claude Debussy: Feux d'artifice,231,train/train
+"Franz Schubert: Sonata in G Major, D894","Franz Schubert: Sonata in G Major, D. 895",229,train/train
+Franz Liszt: Spanish Rhapsody,Franz Liszt: Rhapsodie Espagnole S.254,226,train/train
+Claude Debussy: Bruyeres,"Claude Debussy: Preludes Book II: “Feux d'artifice,” L 123, No. 12",224,train/train
+Franz Liszt: Mephisto Waltz,Franz Liszt: Mephisto Waltz No. 1,223,train/train
+"Johann Sebastian Bach: Prelude and Fugue in G Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in G Major, WTC I, BWV 860",223,train/train
+"Franz Schubert: Sonata in G Major, D. 897",Franz Schubert: Sonata in G Major D894,223,train/train
+"Johann Sebastian Bach: Prelude from the English Suite No. 1 in A Major, BWV 806","Johann Sebastian Bach: Prelude from the English Suite No. 2 in A Minor, BWV 807",220,train/train
+Alexander Scriabin: Sonata No. 9,"Alexander Scriabin: Sonata No. 9, Op. 68",219,test/test
+Muzio Clementi: Sonata in F# Min,"Muzio Clementi: Sonata Op. 25 No. 5 in F-sharp Minor, First Movement",219,train/train
+Giuseppe Verdi / Franz Liszt: Rigoletto Parap.,Franz Liszt: Rigoletto-Paraphrase,218,train/train
+"Johann Sebastian Bach: Prelude & Fugue in G Minor, WTK II","Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II",212,train/train
+Muzio Clementi: Sonata in F# Min,"Muzio Clementi: Sonata in F-sharp minor, op. 25 no. 5, 1st mov.",209,train/train
+"Johann Sebastian Bach: Prelude and Fugue in F Minor, WTC I","Johann Sebastian Bach: Prelude and Fugue in F Minor, WTC I, BWV 857",209,train/train
+Pyotr Ilyich Tchaikovsky: Dumka,"Pyotr Ilyich Tchaikovsky: Dumka, Op.59",209,train/train
+"Claude Debussy: Preludes No. 2, 6, 12",Claude Debussy: Bruyeres,209,train/train
+Domenico Scarlatti: Sonata K. 54,"Domenico Scarlatti: Sonata in F Minor, K. 466",200,test/test
+Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,Sergei Rachmaninoff: Sonata Op. 36,199,train/train
+"Claude Debussy: Images, Book I, ""Reflets dans l'eau""","Claude Debussy: ""Images"", Series I",195,train/train
+Franz Liszt: Hungarian Rhapsody,"Franz Liszt: Hungarian Rhapsody No. 12, S. 244/12",195,validation/validation
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in C sharp major, WTC I, BWV 848",195,train/train
+"Franz Schubert: Sonata in B-flat Major, D. 961","Franz Schubert: Sonata in B-flat Major, D960",193,train/train
+Alexander Scriabin: Sonata No. 9,"Alexander Scriabin: Sonata No. 9, Op. 68, ""Black Mass""",192,test/test
+"Johann Sebastian Bach: Partita No. 2 in C Minor, I. Sinfonia","Johann Sebastian Bach: Partita in C Minor, BWV 826",192,train/train
+"Claude Debussy: Etude No. 6, Book I, ""Pour les huits doigts""","Claude Debussy: Etude ""Pour les huit doigts""",191,train/train
+"Franz Schubert: Sonata in G Major, D894","Franz Schubert: Sonata in G Major, D. 897",190,train/train
+Frédéric Chopin: Barcarolle in F#,"Frédéric Chopin: Barcarolle in F-sharp Major, Op. 60",190,train/train
+"Franz Schubert: Sonata in G Major, D 894","Franz Schubert: Sonata in G Major, D. 897",188,train/train
+"Franz Liszt: ""La Campanella""","Franz Liszt: Grandes ètudes de Paganini No. 3 ""La Campanella"", S. 141",187,train/train
+Giuseppe Verdi / Franz Liszt: Rigoletto Parap.,"Franz Liszt: Paraphrase de concert sur Rigoletto, S.434",187,train/train
+"Leoš Janáček: Sonata 1.x.1905 ""On the Streets""","Leoš Janáček: Piano Sonata 1. X. 1905 ""From the Street""",185,train/train
+Franz Schubert: Son. in Bb D.961,"Franz Schubert: Sonata in B-flat Major, D960",184,train/train
+"Robert Schumann: Kreisleriana, Op. 16",Robert Schumann: Kreisleriana,183,train/train
+"Domenico Scarlatti: Sonata in D Major, K. 576","Wolfgang Amadeus Mozart: Sonata in D Major, K. 576, I - Allegro",183,train/train
+"Johann Sebastian Bach: Prelude and Fugue in D major, WTC I","Johann Sebastian Bach: Prelude and Fugue in D Major, WTC I, BWV 850",182,test/test
+"Domenico Scarlatti: Sonata in D Major, K. 576","Wolfgang Amadeus Mozart: Sonata in D Major, K. 576, II - Adagio",179,train/train
+"Franz Schubert: Sonata in A Major, Op. 120, I. Allegro moderato","Franz Schubert: Sonata in A Major, D. 664 (Complete)",178,test/test
+"Franz Liszt: Hungarian Rhapsody, No. 12",Franz Liszt: Hungarian Rhapsody,177,validation/validation
+"Claude Debussy: Images, Book I, ""Reflets dans l'eau""","Claude Debussy: Images, Book I",174,train/train
+Alexander Scriabin: Sonata No. 2,"Alexander Scriabin: Sonata No. 2 in G-sharp Minor, Op. 19 (Complete)",173,train/train
+"Johann Sebastian Bach: Prelude and Fugue in B Minor, WTC II","Johann Sebastian Bach: Prelude and Fugue in B Minor, WTC II, BWV 893",173,train/train
+Claude Debussy: Bruyeres,Claude Debussy: Feux d'artifice,172,train/train
+Sergei Rachmaninoff: Moments Musicaux,"Sergei Rachmaninoff: Moments Musicaux, Op. 16",171,train/train
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: ""Feux d'artifice"" from Book II",171,train/train
+Richard Wagner / Franz Liszt: Isolde's Liebestod,"Franz Liszt: Tristan and Isolde - Liebestod, S.447",171,test/test
+"Franz Schubert: Sonata in B-flat Major, D960","Franz Schubert: Sonata in B-flat Major, D. 961",170,train/train
+Franz Liszt: Rigoletto Paraphrase,"Franz Liszt: Paraphrase de concert sur Rigoletto, S.434",170,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, WTC I, BWV 848",168,train/train
+"Claude Debussy: Barcarolle, Op. 60","Frédéric Chopin: Barcarolle, Op. 60",168,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C Major, WTC II, BWV 846","Johann Sebastian Bach: Prelude and Fugue in C Major, WTC II, BWV 870",164,train/train
+Frédéric Chopin: Barcarolle in F#,"Claude Debussy: Barcarolle, Op. 60",162,train/train
+Claude Debussy: Images Book II,"Claude Debussy: Images, Book II, ""Poissons d'or""",161,train/train
+Pyotr Ilyich Tchaikovsky: Dumka,"Pyotr Ilyich Tchaikovsky: Dumka, Op. 59",158,train/train
+"Johann Sebastian Bach: Prelude and Fugue in F-sharp Minor, WTC II","Johann Sebastian Bach: Prelude and Fugue in F-sharp Minor, WTC II, BWV 883",158,validation/validation
+"Franz Schubert: Sonata in G Major, D 894","Franz Schubert: Sonata in G Major, D. 895",157,train/train
+"Sergei Rachmaninoff: Moment Musical, Op. 16, No.4",Sergei Rachmaninoff: Moments Musicaux,156,train/train
+"Johann Sebastian Bach: Prelude and Fugue in D Minor, Book II","Johann Sebastian Bach: Prelude and Fugue in D Minor, WTC II,  BWV 875",154,validation/validation
+"Franz Schubert: Sonata in B-flat Major, D960",Franz Schubert: Sonata in B-flat Major D. 961,154,train/train
+"Johann Sebastian Bach: Prelude and Fugue in D Minor, Book II","Johann Sebastian Bach: Prelude and Fugue in D Minor, WTC II, BWV 875",154,validation/validation
+Franz Liszt: Venezia e Napoli,"Franz Liszt: Venezia e Napoli, S. 162",153,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in D-flat Major, WTC I, BWV 848",153,train/train
+Franz Liszt: Rigoletto-Paraphrase,"Franz Liszt: Paraphrase de concert sur Rigoletto, S.434",152,train/train
+"Claude Debussy: Prelude No. 24 ""Fireworks""","Claude Debussy: ""Feux d'artifice"" from Book II",152,train/train
+Sergei Rachmaninoff: Moments Musicaux,"Sergei Rachmaninoff: Moment Musicaux, Op. 16 No. 5",151,train/train
+Franz Schubert: Sonata in B-flat Major D. 961,"Franz Schubert: Sonata in B-flat Major, D960",151,train/train
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Sonata in C  Minor, D. 959",150,train/train
+"Franz Schubert: Sonata in A Minor, D. 848","Franz Schubert: Sonata in A minor, D. 845 (Complete)",149,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in C-sharp Major, BWV 848",149,train/train
+"Isaac Albéniz: Iberia, Evocation, Triana","Isaac Albéniz: Evocacion from ""Iberia""",147,train/train
+"Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II","Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II, BWV 885",146,train/train
+"Frédéric Chopin: Barcarolle in F-sharp Major, Op. 60","Claude Debussy: Barcarolle, Op. 60",145,train/train
+Sergei Rachmaninoff: Moments Musicaux,"Sergei Rachmaninoff: Moment Musicaux, Op. 16 No. 4 in E Minor",144,train/train
+Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,"Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor, Op. 36 (1913)",144,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C Major, WTC II, BWV 846","Johann Sebastian Bach: Prelude and Fugue in C Major, WTC  II, BWV 870",143,train/train
+Claude Debussy: Pagodas from Estampes No. 1,Claude Debussy: Estampes (Complete),143,test/test
+Franz Liszt: Rigoletto-Paraphrase,"Franz Liszt: Rigoletto Paraphrase, S. 434",142,train/train
+"Franz Schubert: Sonata in C  Minor, D. 959","Franz Schubert: Sonata in C Minor, D958",142,train/train
+"Claude Debussy: Images, Book II, ""Poissons d'or""","Claude Debussy: Images, Book II",140,train/train
+Mily Balakirev: Islamey,"Mily Balakirev: Oriental Fantasy ""Islamey""",139,validation/validation
+"Johann Sebastian Bach: Prelude and Fugue in F-sharp Minor, WTC II","Johann Sebastian Bach: Prelude and Fugue in F-sharp Minor, WTC II , BWV 883",139,validation/validation
+Franz Liszt: Rigoletto Paraphrase,"Franz Liszt: Rigoletto Paraphrase, S. 434",137,train/train
+Franz Schubert: Sonata in B-flat Major D. 962,"Franz Schubert: Sonata in B-flat Major, D960",132,train/train
+Franz Schubert: Sonata in A Min.,"Franz Schubert: Sonata in A minor, D. 845 (Complete)",128,train/train
+Sergei Rachmaninoff: Moments Musicaux,Sergei Rachmaninoff: Moment Musicaux Op. 16 No. 4 in E Minor,127,train/train
+Franz Liszt / Vladimir Horowitz: Hungarian Rhapsody No. 2 (Horowitz Edition),"Franz Liszt: Hungarian Rhapsody No. 2 in C-sharp Minor, S. 244/2",126,validation/validation
+"Franz Schubert: Sonata in C Major, D841","Franz Schubert: Sonata in C major, D. 840 (Complete)",126,test/test
+"Franz Schubert: Sonata in B-flat Major, D960",Franz Schubert: Son. in Bb D.961,126,train/train
+"Franz Schubert: Sonata in A Minor, D. 848","Franz Schubert: Sonata in A Minor, D845",124,train/train
+Claude Debussy: Bruyeres,"Claude Debussy: ""Feux d'artifice"" from Book II",123,train/train
+"Pyotr Ilyich Tchaikovsky / Sergei Rachmaninoff: Lullaby Op. 16, No. 1",Pyotr Ilyich Tchaikovsky / Sergei Rachmaninoff: Lullaby,123,train/train
+"Claude Debussy: ""Feux d'artifice"" from Book II","Claude Debussy: Preludes Book II: “Feux d'artifice,” L 123, No. 12",123,train/train
+"Franz Schubert: Sonata in C  Minor, D. 959","Franz Schubert: Sonata in C Minor, D. 958 (Complete)",122,train/train
+Mily Balakirev: Islamey,Frédéric Chopin: Nocturne in Db,122,validation/validation
+"Claude Debussy: ""Feux d'artifice"" from Book II","Claude Debussy: Preludes, Book II, L 123 (Complete)",122,train/train
+Richard Wagner / Franz Liszt: IsoldasLiebestod,Richard Wagner / Franz Liszt: Isolde's Liebestod,122,test/test
+"Franz Schubert: Sonata in G Major, D. 895",Franz Schubert: Sonata in G Major D894,121,train/train
+"Franz Liszt: Hungarian Rhapsody, No. 12","Franz Liszt: Hungarian Rhapsody No. 12, S. 244/12",121,validation/validation
+Frédéric Chopin: Barcarolle in F#,"Frédéric Chopin: Barcarolle, Op. 60",121,train/train
+"Franz Schubert: Sonata in C Minor, D. 959","Franz Schubert: Sonata in C Minor, D. 958 (Complete)",120,train/train
+Claude Debussy: Feux d'artifice,"Claude Debussy: ""Feux d'artifice"" from Book II",120,train/train
+"Johann Sebastian Bach: Prelude and Fugue in B-Moll, No. 22 WTKII","Johann Sebastian Bach: Prelude and Fugue in B-flat Minor, WTC II",119,test/test
+Mily Balakirev: Islamei,"Mily Balakirev: Oriental Fantasy ""Islamey""",119,validation/validation
+"Franz Schubert: Sonata in B-flat Major, D. 961","Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",117,train/train
+"Johann Sebastian Bach: Prelude and Fugue in D Major, WTC II, BWV 874","Johann Sebastian Bach: Prelude and Fugue in D Major, Book II",116,train/train
+Franz Schubert: Sonata in A Min.,"Franz Schubert: Sonata in A Minor, D. 846",115,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Minor, WTC I","Johann Sebastian Bach: Prelude and Fugue in C-sharp Minor, Book I, BWV 849",114,validation/validation
+Franz Schubert: Sonata in A Min.,"Franz Schubert: Sonata in A Minor, D. 848",114,train/train
+"Frédéric Chopin: Barcarolle, Op. 60","Claude Debussy: Barcarolle, Op. 60",112,train/train
+"Claude Debussy: Preludes No. 2, 6, 12","Claude Debussy: ""Feux d'artifice"" from Book II",110,train/train
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Minor, WTC I","Johann Sebastian Bach: Prelude and Fugue in C-Sharp Minor, WTC I, BWV 849",109,validation/validation
+Sergei Rachmaninoff: Prelude Op. 32/5,Sergei Rachmaninoff: Etudes-Tableaux Op. 33,106,validation/validation
+"Franz Schubert / Franz Liszt: Song Transcriptions: Aufenthalt, Gretchen am Spinnrade, Standchen von Shakespeare, Der Erlkonig",Franz Schubert / Franz Liszt: Gretchen am Spinnrade,106,test/test
+Mily Balakirev: Islamei,Mily Balakirev: Islamey,103,validation/validation
+Claude Debussy: Four Preludes,Claude Debussy: Les Collines d'Anacapri from Book I,102,train/train
+"Franz Schubert: Sonata in C  Minor, D. 960","Franz Schubert: Sonata in C Minor, D958",100,train/train
+"Franz Schubert: Sonata in A Major, Op. 120, I. Allegro moderato","Franz Schubert: Sonata in A Major, D. 664, I. Allegro moderato",99,test/test
+George Frideric Handel: Chaconne in G,"George Frideric Handel: Chaconne in G Major, HWV 435",98,train/train
+Franz Schubert: Sonata in B-flat Major D. 961,"Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",98,train/train
+Sergei Rachmaninoff: Sonata No. 2 in B-flat Minor,Sergei Rachmaninoff: Sonata No. 2 in B-Flat Minor Op. 36 (1913),96,train/train
+"César Franck: Prélude, chorale, et fugue, M. 21","César Franck: Prelude, Fugue et Variation, Op. 18, Arrangement Delle Vigne",95,train/train
+Mily Balakirev: Islamei,Frédéric Chopin: Nocturne in Db,95,validation/validation
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Sonata in C Minor, D. 959",95,train/train
+"Franz Liszt: Transcendental Etude No. 10 in F Minor ""Appassionata""","Franz Liszt: Études d'exécution transcendante, No. 10 in F Minor, S.139/10",94,test/test
+Isaac Albéniz: Triana from 'Iberia',Isaac Albéniz: Iberia Book II,93,train/train
+Claude Debussy: Bruyeres,"Claude Debussy: ""Ondine"" from Book II",91,train/train
+"Franz Liszt: Transcendental Etude No. 5, ""Feux Follets"", S. 139/5","Franz Liszt: Transcendental Etude No. 5 ""Feux Follets""",88,train/train
+"Claude Debussy: Preludes No. 2, 6, 12","Claude Debussy: Preludes, Book II, L 123 (Complete)",88,train/train
+Felix Mendelssohn / Sergei Rachmaninoff: Scherzo,Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from A Midsummer Night's Dream,88,train/train
+"Johann Sebastian Bach: Prelude & Fugue in G Minor, WTK II","Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II,  BWV 885",87,train/train
+"Franz Liszt: Hungarian Rhapsody No. 13, S. 244/13",Franz Liszt: Hungarian Rhapsody No. 13 (arr. Volodos),87,validation/validation
+"Johann Sebastian Bach: Prelude & Fugue in G Minor, WTK II","Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II, BWV 885",87,train/train
+Niccolò Paganini / Franz Liszt: Etude No. 6 in A Minor,"Franz Liszt: Grandes Etudes de Paganini, S. 141",86,train/train
+Frédéric Chopin: Nocturne in Db,"Mily Balakirev: Oriental Fantasy ""Islamey""",86,validation/validation
+"Franz Schubert: Sonata in B-flat Major, D960",Franz Schubert: Sonata in B-flat Major D. 962,85,train/train
+Felix Mendelssohn / Sergei Rachmaninoff: Scherzo,"Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from Mendelssohn's ""Midsummer Night's Dream""",83,train/train
+"Franz Schubert: Sonata in C Minor, D. 959","Franz Schubert: Sonata in C Minor, D958",82,train/train
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: ""Ondine"" from Book II",82,train/train
+Johannes Brahms: Variations on a theme by Paganini (Books I & II),"Johannes Brahms: Paganini Variations, Op. 35 Book II",81,train/train
+"Claude Debussy: ""Ondine"" from Book II","Claude Debussy: Preludes, Book II, L 123 (Complete)",80,train/train
+Franz Schubert: Son. in Bb D.961,"Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",80,train/train
+Richard Wagner / Franz Liszt: IsoldasLiebestod,"Franz Liszt: Tristan and Isolde - Liebestod, S.447",79,test/test
+"Claude Debussy: ""Les collines d'Anacapri"" from Preludes, Book I",Claude Debussy: Les Collines d'Anacapri from Book I,78,train/train
+"Franz Liszt: Concert Etude No. 2, ""Gnomenreigen"", S. 145/2","Franz Liszt: Concert Etude No. 2 ""Gnomenreigen""",78,test/test
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Sonata in C Minor, D. 960",78,train/train
+"Franz Schubert: Sonata in C  Minor, D. 960","Franz Schubert: Sonata in C Minor, D. 958 (Complete)",77,train/train
+Claude Debussy: Four Preludes,"Claude Debussy: ""Les collines d'Anacapri"" from Preludes, Book I",76,train/train
+"Franz Schubert: Sonata in A Minor, D. 846","Franz Schubert: Sonata in A Minor, D845",76,train/train
+"Franz Liszt: Concert Etude ""Gnomenreigen""","Franz Liszt: Concert Etude No. 2, ""Gnomenreigen"", S. 145/2",76,test/test
+"Franz Liszt: Transcendental Etude No. 5 ""Feux Follets""","Franz Liszt: Transcendental Etude No. 5 “Feux Follets,” S.139, No. 5",75,train/train
+"Franz Liszt: Transcendental Etude No. 10 in F Minor ""Appassionata""","Franz Liszt: Transcendental Etude No. 10 in F Minor, S. 139/10",74,test/test
+Johannes Brahms: Variations on a theme by Paganini (Books I & II),"Johannes Brahms: Variations on a Theme by Paganini, Op. 35, Book II",74,train/train
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Sonata in C  Minor, D. 960",73,train/train
+"Franz Schubert: Sonata in C Minor, D. 960","Franz Schubert: Sonata in C Minor, D958",72,train/train
+"Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from Mendelssohn's ""Midsummer Night's Dream""",Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from A Midsummer Night's Dream,72,train/train
+"Johann Sebastian Bach: English Suite no. 3 in G Minor, Prelude",Johann Sebastian Bach: Prelude from English Suite No. 3 in G Major,72,train/train
+Claude Debussy: Image (Book II),"Claude Debussy: Images, Book II, ""Poissons d'or""",69,train/train
+Frédéric Chopin: Scherzo No. 3,"Frédéric Chopin: Scherzo No. 3 in C-sharp Minor, Op. 39",67,train/train
+"Franz Schubert: Sonata in B-flat Major, D. 962","Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",67,train/train
+"Isaac Albéniz: Iberia, Evocation, Triana",Isaac Albéniz: Iberia Book II,67,train/train
+Franz Schubert: Sonata in B-flat Major D. 962,"Franz Schubert: Sonata in B-flat Major, D. 960 (Complete)",67,train/train
+"Franz Schubert: Sonata in B-flat Major, D960","Franz Schubert: Sonata in B-flat Major, D. 962",66,train/train
+Isaac Albéniz: Triana from 'Iberia',"Isaac Albéniz: Iberia, Evocation, Triana",65,train/train
+"Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II","Johann Sebastian Bach: Prelude and Fugue in G Minor, WTC II,  BWV 885",65,train/train
+"Franz Schubert / Franz Liszt: Song Transcriptions: Aufenthalt, Gretchen am Spinnrade, Standchen von Shakespeare, Der Erlkonig","Franz Schubert: ""Gretchen am Spinnrade""",64,test/test
+Johannes Brahms: Variations on a theme by Paganini (Books I & II),"Johannes Brahms: Paganini Variations, Op. 35 Book 2",62,train/train
+"Johann Sebastian Bach: Prelude and Fugue in A-flat Major, WTC I","Johann Sebastian Bach: Prelude and Fugue in A-flat Major, WTC I, BWV 862",62,test/test
+"Johann Sebastian Bach: Prelude and Fugue in C-sharp Minor, WTC I","Johann Sebastian Bach: Prelude and Fugue in C-sharp Minor, WTC I, BWV 849",62,validation/validation
+"Franz Schubert: Sonata in A Minor, D. 846","Franz Schubert: Sonata in A minor, D. 845 (Complete)",62,train/train
+"Franz Schubert: Sonata in B-flat Major, D. 962","Franz Schubert: Sonata in B-flat Major, D960",60,train/train
+"Franz Liszt: Transcendental Etude No. 5 ""Feux Follets""","Franz Liszt: Études d'exécution transcendante, No. 5, ""Feux follets"" S.139/5",59,train/train
+"Franz Schubert: Sonata in C Minor, D. 960","Franz Schubert: Sonata in C Minor, D. 958 (Complete)",57,train/train
+"Claude Debussy: Preludes, Book II, III - La puerta del vino","Claude Debussy: Preludes, Book II, L 123 (Complete)",53,train/train
+"Franz Schubert: Sonata in A Minor, D. 847","Franz Schubert: Sonata in A Minor, D845",53,train/train
+"Franz Liszt: Transcendental Etude No. 5 ""Feux Follets""","Franz Liszt: Transcendental Etude No. 5, ""Feux Follets"", S. 139/5",52,train/train
+"Franz Liszt: Tarantelle di Bravura, S. 386","Franz Liszt: Valse de l'opera Faust de Charles Gounod, S.407",52,validation/train
+Charles Gounod / Franz Liszt: Faust Waltz,"Franz Liszt: Tarantelle di Bravura, S. 386",52,train/validation
+Franz Liszt: Transcendental Etude No. 10 in F Minor,"Franz Liszt: Études d'exécution transcendante, No. 10 in F Minor, S.139/10",48,test/test
+"Franz Schubert / Franz Liszt: Song Transcriptions: Aufenthalt, Gretchen am Spinnrade, Standchen von Shakespeare, Der Erlkonig","Franz Schubert: ""Erlkoenig""",48,test/test
+"Franz Liszt: Concert Etude ""Gnomenreigen""","Franz Liszt: Concert Etude No. 2 ""Gnomenreigen""",48,test/test
+"Franz Liszt: Transcendental Etude No. 8, ""Wilde Jagd"", S. 139/8","Franz Liszt: Transcendental Etude No. 8 ""Wilde Jagd""",47,test/test
+"Franz Schubert: Sonata in G Major, D 894","Franz Schubert: Sonata in G Major, D. 896",45,train/train
+"Domenico Scarlatti: Sonata in B Minor, L. 33","Domenico Scarlatti: Sonata in B Minor, K. 87",44,train/train
+"Franz Liszt: Tarantelle di Bravura, S. 386",Frédéric Chopin: Nocturne Op. 9 No. 2 in E-flat Major,41,validation/validation
+Franz Liszt: Rem. of Don Juan,"Franz Liszt: Tarantelle di Bravura, S. 386",41,test/validation
+"Franz Liszt: Tarantelle di Bravura, S. 386","Franz Liszt: Réminiscences de Don Juan, S.418",41,validation/test
+Charles Gounod / Franz Liszt: Faust Waltz,Frédéric Chopin: Nocturne Op. 9 No. 2 in E-flat Major,41,train/validation
+Frédéric Chopin: Nocturne Op. 9 No. 2 in E-flat Major,"Franz Liszt: Valse de l'opera Faust de Charles Gounod, S.407",41,validation/train
+"Franz Liszt: Transcendental Etude No. 9, 'Ricordanza'","Franz Liszt: Tarantelle di Bravura, S. 386",39,validation/validation
+"Franz Liszt: Transcendental Etude No. 9, 'Ricordanza'",Franz Liszt: Rem. of Don Juan,39,validation/test
+"Franz Liszt: Transcendental Etude No. 9, 'Ricordanza'","Franz Liszt: Réminiscences de Don Juan, S.418",39,validation/test
+"Franz Liszt: Transcendental Etude No. 4 ""Mazeppa""","Franz Liszt: Études d'exécution transcendante, No. 4, ""Mazeppa"" S.139/4",38,train/train
+"Claude Debussy: Preludes, Book II, L 123 (Complete)","Frédéric Chopin: Preludes, Book II, L 123, VI. Général Lavine - eccentric",38,train/train
+Franz Liszt: Rem. of Don Juan,"Franz Liszt: Valse de l'opera Faust de Charles Gounod, S.407",37,test/train
+Charles Gounod / Franz Liszt: Faust Waltz,"Franz Liszt: Réminiscences de Don Juan, S.418",37,train/test
+"Franz Liszt: Transcendental Etude No. 9, 'Ricordanza'","Franz Liszt: Valse de l'opera Faust de Charles Gounod, S.407",37,validation/train
+Franz Liszt: Rem. of Don Juan,Charles Gounod / Franz Liszt: Faust Waltz,37,test/train
+"Franz Liszt: Réminiscences de Don Juan, S.418","Franz Liszt: Valse de l'opera Faust de Charles Gounod, S.407",37,test/train
+"Franz Liszt: Transcendental Etude No. 9, 'Ricordanza'",Charles Gounod / Franz Liszt: Faust Waltz,37,validation/train
+Johannes Brahms: Variations on a theme by Paganini (Books I & II),"Johannes Brahms: Variations on a Theme by Paganini, Op. 35 Book II",35,train/train
+"Franz Schubert: Sonata in G Major, D. 896",Franz Schubert: Sonata in G Major D894,35,train/train
+"Franz Liszt: Transcendental Etude No. 9, 'Ricordanza'",Frédéric Chopin: Nocturne Op. 9 No. 2 in E-flat Major,35,validation/validation
+"Franz Liszt: Transcendental Etude No. 10 in F Minor ""Appassionata""",Franz Liszt: Transcendental Etude No. 10 in F Minor,31,test/test
+Franz Liszt: Rem. of Don Juan,Frédéric Chopin: Nocturne Op. 9 No. 2 in E-flat Major,31,test/validation
+Frédéric Chopin: Nocturne Op. 9 No. 2 in E-flat Major,"Franz Liszt: Réminiscences de Don Juan, S.418",31,validation/test
+"Franz Schubert: Sonata in G Major, D894","Franz Schubert: Sonata in G Major, D. 896",30,train/train
+Frédéric Chopin: Ballade No. 2 in F Major,"Frédéric Chopin: Ballade No. 2 in F Major, Op. 38",30,train/train
+"Claude Debussy: Preludes, Book II, VII - La terasse des audiences du clair de lune","Claude Debussy: Preludes, Book II, L 123 (Complete)",28,train/train
+"Franz Liszt: Transcendental Etude No. 1 ""Prelude""","Franz Liszt: Transcendental Etude No. 1, “Preludio""",27,validation/validation
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Concert Suite from the Ballet Nutcracker,Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Concert Suite from the Nutcracker,27,train/train
+"Franz Schubert: Sonata in A Minor, D. 847","Franz Schubert: Sonata in A minor, D. 845 (Complete)",26,train/train
+Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Concert Suite from the Nutcracker,Pyotr Ilyich Tchaikovsky / Mikhail Pletnev: Nutcracker Suite,26,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in C Major, Op. 53, ""Waldstein"", First Movement",25,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in C Major, Op. 53, 1st mov.",25,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in C Major, Op. 53, First Movement",25,train/train
+"Franz Liszt: Hungarian Rhapsody, No. 12","Johann Strauss / Alfred Grünfeld: Soiree de Vienne, Op. 56 (Concert Paraphrase on the overture from Die Fledermaus)",25,validation/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21, Op. 53, ""Waldstein"", I. Allegro con brio",25,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in C Major, Op. 53",24,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in  C Major, Op. 53",24,train/train
+Franz Liszt: Mephisto-Waltz No. 1,Franz Liszt: Rhapsodie Espagnole,23,train/train
+Franz Liszt: Rhapsody Esp.,Franz Liszt: Mephisto-Waltz No. 1,23,train/train
+Franz Liszt: Rhapsody Esp.,"Franz Liszt: Mephisto Waltz No. 1, S.514",23,train/train
+Franz Liszt: Mephisto Waltz No. 1,"Franz Liszt: Rhapsodie Espagnole, S.254",23,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in C major, Op. 53, “Waldstein,” I. Allegro con brio",23,train/train
+Franz Schubert: Sonata in A Min.,"Franz Schubert: Sonata in A Minor, D. 847",23,train/train
+"Claude Debussy: Preludes No. 2, 6, 12","Frédéric Chopin: Preludes, Book II, L 123, VI. Général Lavine - eccentric",23,train/train
+"Franz Liszt: Mephisto Waltz No. 1, S.514","Franz Liszt: Rhapsodie Espagnole, S. 254",23,train/train
+Franz Liszt: Mephisto Waltz No. 1,Franz Liszt: Rhapsody Esp.,23,train/train
+Franz Liszt: Mephisto Waltz No. 1,"Franz Liszt: Rhapsodie Espagnole, S. 254",23,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 21 in C major, Op. 53, 1st mov.",23,train/train
+Franz Liszt: Mephisto-Waltz No. 1,Franz Liszt: Rhapsodie Espagnole S.254,23,train/train
+Franz Liszt: Mephisto-Waltz No. 1,Franz Liszt: Spanish Rhapsody,23,train/train
+Franz Liszt: Mephisto-Waltz No. 1,"Franz Liszt: Rhapsodie Espagnole, S. 254",23,train/train
+"Franz Liszt: Rhapsodie Espagnole, S. 254","Franz Liszt: Mephisto Waltz No. 1, S.514",23,train/train
+Franz Liszt: Rhapsodie Espagnole,Franz Liszt: Mephisto Waltz No. 1,23,train/train
+Franz Liszt: Mephisto-Waltz No. 1,"Franz Liszt: Rhapsodie Espagnole, S.254",23,train/train
+Franz Liszt: Rhapsodie Espagnole,"Franz Liszt: Mephisto Waltz No. 1, S.514",23,train/train
+Franz Liszt: Rhapsodie Espagnole S.254,"Franz Liszt: Mephisto Waltz No. 1, S.514",23,train/train
+Franz Liszt: Rhapsody Esp.,Franz Liszt: Mephisto Waltz No. 1,23,train/train
+Franz Liszt: Mephisto Waltz No. 1,Franz Liszt: Rhapsodie Espagnole S.254,23,train/train
+Franz Liszt: Mephisto Waltz No. 1,Franz Liszt: Rhapsodie Espagnole,23,train/train
+"Franz Liszt: Mephisto Waltz No. 1, S.514","Franz Liszt: Rhapsodie Espagnole, S.254",23,train/train
+"Ludwig van Beethoven: 15 Variations and Fugue in Eb on an Original Theme ('Eroica Variations'), Op.35",Wolfgang Amadeus Mozart: Fantasy in C Min,22,validation/train
+"Muzio Clementi: Sonata in B-flat Major, Op.24, No. 2","Ludwig van Beethoven: Rondo, Op. 129",22,train/test
+"Franz Liszt: Transcendental Etude No. 4, ""Mazeppa""","Franz Liszt: Études d'exécution transcendante, No. 4, ""Mazeppa"" S.139/4",22,train/train
+"Muzio Clementi: Sonata in B-flat Major, Op.24, No. 2","Ludwig van Beethoven: Rondo a capriccioso ""Rage over a Lost Penny"", Op. 129",22,train/test
+Wolfgang Amadeus Mozart: Fantasy in C Min,"Frédéric Chopin: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",21,train/validation
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 3 in C Major, Op. 2 No. 3, I. and II. ",21,train/test
+"Ludwig van Beethoven: Eroica Variations, Op. 35",Wolfgang Amadeus Mozart: Fantasy in C Min,21,validation/train
+Wolfgang Amadeus Mozart: Fantasy in C Min,"Ludwig van Beethoven: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",21,train/validation
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: Prelude No. 7, Book II, La terrasse des audiences du clair de lune",21,train/train
+Franz Liszt: Spanish Rhapsody,"Franz Liszt: Mephisto Waltz No. 1, S.514",21,train/train
+Franz Liszt: Spanish Rhapsody,Franz Liszt: Mephisto-Waltz No. 1,21,train/train
+"Claude Debussy: Preludes, Book II, L 123 (Complete)","Claude Debussy: Prelude No. 7, Book II, La terrasse des audiences du clair de lune",21,train/train
+Franz Liszt: Mephisto Waltz No. 1,Franz Liszt: Spanish Rhapsody,21,train/train
+"Franz Schubert: Impromptu Op. 142 No. 4, in F Minor, D935","Ludwig van Beethoven: Fantasia, Op. 77",21,test/train
+"Ludwig van Beethoven: Fantasia, Op. 77","Franz Schubert: Impromptu Op. 142 No. 4 in F Minor, D. 935",21,train/test
+Franz Liszt: Spanish Rhapsody,Franz Liszt: Mephisto Waltz No. 1,21,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 3 in C Major, Op. 2 No. 3, I. Allegro con brio",21,train/test
+"Muzio Clementi: Sonata Bb, Op. 24, No. 2","Ludwig van Beethoven: Rondo, Op. 129",21,train/test
+"Muzio Clementi: Sonata Bb, Op. 24, No. 2","Ludwig van Beethoven: Rondo a capriccioso ""Rage over a Lost Penny"", Op. 129",21,train/test
+Franz Liszt: Mephisto Waltz,Franz Liszt: Rhapsodie Espagnole S.254,20,train/train
+"Ludwig van Beethoven: 15 Variations and Fugue in Eb on an Original Theme ('Eroica Variations'), Op.35","Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from Mendelssohn's ""Midsummer Night's Dream""",20,validation/train
+"Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from Mendelssohn's ""Midsummer Night's Dream""","Ludwig van Beethoven: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",20,train/validation
+"Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from Mendelssohn's ""Midsummer Night's Dream""","Frédéric Chopin: Variations and Fugue in E-flat Major, Op. 35, ""Eroica""",20,train/validation
+"Ludwig van Beethoven: Eroica Variations, Op. 35","Felix Mendelssohn / Sergei Rachmaninoff: Scherzo from Mendelssohn's ""Midsummer Night's Dream""",20,validation/train
+Muzio Clementi: Sonata Op. 24/2,"Ludwig van Beethoven: Rondo, Op. 129",20,train/test
+Muzio Clementi: Sonata Op. 24/2,"Ludwig van Beethoven: Rondo a capriccioso ""Rage over a Lost Penny"", Op. 129",20,train/test
+Franz Liszt: Mephisto Waltz,"Franz Liszt: Rhapsodie Espagnole, S. 254",20,train/train
+Franz Liszt: Mephisto Waltz,"Franz Liszt: Rhapsodie Espagnole, S.254",20,train/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 3 in C Major, Op. 2 No. 3, First Movement",20,train/test
+"Franz Schubert: Sonata in C Minor, D958","Franz Schubert: Impromptu Op. 142 No. 4 in F Minor, D. 935",20,train/test
+"Franz Schubert: Sonata in C Minor, D. 958","Franz Schubert: Impromptu Op. 142 No. 4 in F Minor, D. 935",20,train/test
+"Franz Schubert: Sonata in C Minor, D. 958 (Complete)","Franz Schubert: Impromptu Op. 142 No. 4 in F Minor, D. 935",20,train/test
+"Franz Schubert: Impromptu Op. 142 No. 4 in F Minor, D. 935","Franz Schubert: Sonata in C Minor, D958",20,test/train
+"Carl Maria von Weber: Sonata No. 1, 2nd, 3rd and 4th movements","Ludwig van Beethoven: Sonata No. 3, Op. 2 No. 3 in C major, I. Allegro con brio",20,train/test
+Franz Liszt: Mephisto Waltz,Franz Liszt: Spanish Rhapsody,20,train/train
+Franz Liszt: Mephisto Waltz,Franz Liszt: Rhapsody Esp.,20,train/train
+Franz Liszt: Mephisto Waltz,Franz Liszt: Rhapsodie Espagnole,20,train/train
+"Claude Debussy: Preludes, Book II, VII - La terasse des audiences du clair de lune","Claude Debussy: Prelude No. 7, Book II, La terrasse des audiences du clair de lune",20,train/train
+"Ludwig van Beethoven: 15 Variations and Fugue in Eb on an Original Theme ('Eroica Variations'), Op.35","Ludwig van Beethoven: Sonata No. 32 in C Minor, Op. 111 (Complete)",20,validation/train
+Claude Debussy: PreludesBII/7-12,"Claude Debussy: Preludes, Book II, VII - La terasse des audiences du clair de lune",20,train/train
