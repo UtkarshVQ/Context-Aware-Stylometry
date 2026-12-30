@@ -132,8 +132,8 @@ def fig_targets(g, s):
         ax.set_xlabel("Timing deviation (ms)")
         ax.set_yticks([])
     out = float((np.abs(s.a["dt"]) > .2).mean() * 100)
-    fig.text(.01, .005, f"Left: flat, as rounding error is. Right: peaked; {out:.1f}% of notes fall outside the plot. Horizontal scales differ.", fontsize=8.5, color=MUTE)
-    fig.tight_layout(rect=(0, .05, 1, 1))
+    fig.text(.01, .02, f"Left: flat, as rounding error is. Small steps come from MIDI tick size. Right: peaked; {out:.1f}% of notes fall outside the plot.", fontsize=8.5, color=MUTE)
+    fig.tight_layout(rect=(0, .07, 1, 1))
     fig.savefig(FIG / "targets.png", dpi=160)
     plt.close(fig)
 
@@ -170,6 +170,10 @@ def main():
         S["checks"][f"none{tag}"] = {m: [v, None] for m, v in metrics(s.y[s.notes("test")], np.zeros((len(s.notes("test")), 2))).items()}
     # the leaky random-window test set is a sample of ALL notes, so it needs its own reference
     S["checks"]["none_all_notes (reference for LEAKY_random_windows)"] = {m: [v, None] for m, v in metrics(ss.y, np.zeros_like(ss.y)).items()}
+    # the centred-average leak also changes the velocity target, so it too needs its own reference
+    s = Store(Config("x", "grid", targets=("dt", "dv_leaky")))
+    te = s.notes("test")
+    S["checks"]["none_centred_velocity (reference for grid_LEAKY_centred_velocity)"] = {m: [v, None] for m, v in metrics(s.y[te], np.zeros_like(s.y[te])).items()}
     S["compute"] = {"runs": sum(map(len, runs.values())), "gpu_hours": sum(d["seconds"] for v in runs.values() for d in v.values()) / 3600,
                     "peak_vram_mb": max(d["peak_vram_mb"] for v in runs.values() for d in v.values())}
     (RES / "summary.json").write_text(json.dumps(S, indent=1))
