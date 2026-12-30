@@ -1,0 +1,31 @@
+{
+ "files": 40,
+ "shift_0ms": {
+  "notes": 221634,
+  "zero_mae": 7.810093630339554,
+  "model_mae": 7.060919738230773,
+  "model_r": 0.3654284411556961,
+  "mean_abs_change_in_target_ms": 0.0
+ },
+ "shift_5ms": {
+  "notes": 221634,
+  "zero_mae": 7.811119157409709,
+  "model_mae": 7.037364343246263,
+  "model_r": 0.37183535978861587,
+  "mean_abs_change_in_target_ms": 8.10397998502428
+ },
+ "shift_10ms": {
+  "notes": 221634,
+  "zero_mae": 7.8113024550987635,
+  "model_mae": 7.023678773887134,
+  "model_r": 0.3725977549627029,
+  "mean_abs_change_in_target_ms": 13.513512141636454
+ },
+ "shift_15.625ms": {
+  "notes": 221634,
+  "zero_mae": 7.814906369660446,
+  "model_mae": 7.045597634999843,
+  "model_r": 0.36877964295129395,
+  "mean_abs_change_in_target_ms": 15.625
+ }
+}

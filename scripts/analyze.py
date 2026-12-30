@@ -56,9 +56,10 @@ def compare(track, prefix, seeds=5):
     for k in rows:
         lo, hi = cluster_bootstrap(err[k], g)
         rows[k]["ci"] = {"timing": [lo[0], hi[0]], "velocity": [lo[1], hi[1]]}
-        lo, hi = cluster_bootstrap(err["transformer"] - err[k], g)
-        d = (err["transformer"] - err[k]).mean(0)
-        rows[k]["transformer_minus_this"] = {"timing": [d[0], lo[0], hi[0]], "velocity": [d[1], lo[1], hi[1]]}
+        for name, e in (("transformer_minus_this", err["transformer"] - err[k]), ("minus_none", err[k] - err["none"])):
+            lo, hi = cluster_bootstrap(e, g)
+            d = e.mean(0)
+            rows[k][name] = {"timing": [float(d[0]), lo[0], hi[0]], "velocity": [float(d[1]), lo[1], hi[1]]}
     return {"methods": rows, "test_notes": len(te), "test_groups": int(len(np.unique(g))),
             "test_performances": int((s.split == "test").sum())}, s
 
@@ -73,10 +74,13 @@ plt.rcParams.update({"font.family": "sans-serif", "font.size": 10, "text.color":
 def dots(ax, labels, x, lo, hi, ref=None, fmt="{:.2f}", hl=()):
     yy = np.arange(len(labels))[::-1]
     for i, y in enumerate(yy):
+        if np.isnan(x[i]):
+            continue
         c = BLUE if labels[i] in hl or not hl else "#9c9c9c"
         ax.plot([lo[i], hi[i]], [y, y], color=c, lw=2, solid_capstyle="round")
         ax.plot(x[i], y, "o", ms=8, color=c, mec=BG, mew=1.5)
-        ax.annotate(fmt.format(x[i]), (x[i], y), (0, 8), textcoords="offset points", ha="center", fontsize=8.5, color=INK)
+        ax.annotate(fmt.format(x[i]), (x[i], y), (0, 8), textcoords="offset points", ha="center", fontsize=8.5, color=INK,
+                    bbox=dict(fc=BG, ec="none", pad=.8), zorder=5)
     if ref is not None:
         ax.axvline(ref, color=MUTE, lw=1, ls=(0, (4, 3)))
     ax.set_yticks(yy, labels)
@@ -87,16 +91,18 @@ def dots(ax, labels, x, lo, hi, ref=None, fmt="{:.2f}", hl=()):
 
 
 def fig_main(r, title, name):
-    ks = [k for k in MAIN if k != "random"]
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
+    ks = [k for k in MAIN if k not in ("random", "none")]
+    m = r["methods"]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.7), sharey=True)
     for ax, t, u in zip(axs, ("timing", "velocity"), ("ms", "MIDI units")):
-        m = r["methods"]
-        dots(ax, [LABEL[k] for k in ks], [m[k][t + "_mae"][0] for k in ks], [m[k]["ci"][t][0] for k in ks],
-             [m[k]["ci"][t][1] for k in ks], m["none"][t + "_mae"][0], hl=(LABEL["transformer"],))
-        ax.set_xlabel(f"{t.capitalize()} MAE ({u}), lower is better")
+        d = [m[k]["minus_none"][t] for k in ks]
+        dots(ax, [LABEL[k] for k in ks], *map(list, zip(*d)), 0, "{:+.2f}", hl=(LABEL["transformer"],))
+        ax.set_xlabel(f"Change in {t} MAE ({u}); left = better")
+        ax.set_title(f"No humanisation: {m['none'][t + '_mae'][0]:.2f} {u}", loc="left", fontsize=10, color=MUTE)
     fig.suptitle(title, x=.01, ha="left", fontsize=12, fontweight="bold")
-    fig.text(.01, .005, "Lines: 95% interval over compositions. Dashed: no humanisation. Axes do not start at zero.", fontsize=8.5, color=MUTE)
-    fig.tight_layout(rect=(0, .04, 1, .97))
+    fig.text(.01, .005, "Dashed line: no humanisation. Lines: 95% interval over compositions, paired on the same notes. "
+             "Random humanisation is far worse and not shown.", fontsize=8.5, color=MUTE)
+    fig.tight_layout(rect=(0, .04, 1, .98))
     fig.savefig(FIG / name, dpi=160)
     plt.close(fig)
 
@@ -106,10 +112,11 @@ def fig_ablation(ab):
     fig, axs = plt.subplots(1, 2, figsize=(10, 5.6), sharey=True)
     for ax, t, u in zip(axs, ("timing", "velocity"), ("ms", "MIDI units")):
         d = [np.array(ab[k]["delta"][t]) for k in ks]
-        dots(ax, [k.replace("_", " ") for k in ks], [x.mean() for x in d], [x.min() for x in d], [x.max() for x in d], 0, "{:+.2f}")
+        show = [np.full(3, np.nan) if (k, t) == ("velocity_loss_only", "timing") else x for k, x in zip(ks, d)]
+        dots(ax, [k.replace("_", " ") for k in ks], [x.mean() for x in show], [x.min() for x in show], [x.max() for x in show], 0, "{:+.2f}")
         ax.set_xlabel(f"Change in {t} MAE ({u}); right = worse")
     fig.suptitle("Ablations: change from the full GrooveTransformer", x=.01, ha="left", fontsize=12, fontweight="bold")
-    fig.text(.01, .005, "Dot: mean paired difference over 3 seeds. Line: range over seeds.", fontsize=8.5, color=MUTE)
+    fig.text(.01, .005, "Dot: mean paired difference over 3 seeds. Line: range over seeds. Timing is not shown for velocity loss only (that output is untrained).", fontsize=8.5, color=MUTE)
     fig.tight_layout(rect=(0, .03, 1, .97))
     fig.savefig(FIG / "ablations.png", dpi=160)
     plt.close(fig)
@@ -119,8 +126,9 @@ def fig_targets(g, s):
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.4))
     for ax, d, lim, t in ((axs[0], g.a["dt"], 25, "Grid target (the report's definition)"),
                           (axs[1], s.a["dt"], 200, "Score target (used here)")):
-        ax.hist(d * 1e3, bins=np.linspace(-lim, lim, 81), density=True, color=BLUE)
+        ax.hist(d * 1e3, bins=np.arange(-15.625, 15.7, 3.125) if lim == 25 else np.linspace(-lim, lim, 81), density=True, color=BLUE)
         ax.set_title(t, loc="left", fontsize=10.5)
+        ax.set_xlim(-lim, lim)
         ax.set_xlabel("Timing deviation (ms)")
         ax.set_yticks([])
     out = float((np.abs(s.a["dt"]) > .2).mean() * 100)
@@ -160,6 +168,8 @@ def main():
     for tag in ("_narrow", "_wide"):
         s = Store(Config("x", data_tag=tag))
         S["checks"][f"none{tag}"] = {m: [v, None] for m, v in metrics(s.y[s.notes("test")], np.zeros((len(s.notes("test")), 2))).items()}
+    # the leaky random-window test set is a sample of ALL notes, so it needs its own reference
+    S["checks"]["none_all_notes (reference for LEAKY_random_windows)"] = {m: [v, None] for m, v in metrics(ss.y, np.zeros_like(ss.y)).items()}
     S["compute"] = {"runs": sum(map(len, runs.values())), "gpu_hours": sum(d["seconds"] for v in runs.values() for d in v.values()) / 3600,
                     "peak_vram_mb": max(d["peak_vram_mb"] for v in runs.values() for d in v.values())}
     (RES / "summary.json").write_text(json.dumps(S, indent=1))
