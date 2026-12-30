@@ -30,6 +30,16 @@ def test_grid_features_do_not_encode_target():
     assert np.allclose(r - np.round(r / GRID_S) * GRID_S, f.dt, atol=1e-6)
 
 
+def test_grid_order_does_not_reveal_target():
+    """Regression: notes sharing a cell must not be listed in performed order."""
+    rng = np.random.default_rng(1)
+    on = np.sort(np.repeat(np.arange(4000) * .125, 2) + rng.uniform(-.015, .015, 8000))
+    f = grid_frame(np.stack([on, np.full(8000, .1), rng.integers(30, 90, 8000), np.full(8000, 64)], 1))
+    a, b = f.dt.to_numpy()[::2], f.dt.to_numpy()[1::2]
+    assert (f.phi.to_numpy()[::2] == f.phi.to_numpy()[1::2]).all()
+    assert abs((b - a).mean()) < .001          # performed order would give about +10 ms
+
+
 def test_both_match_formats(tmp_path):
     p = tmp_path / "a.match"
     p.write_text("info(midiClockUnits,480).\ninfo(midiClockRate,500000).\n" + V1 + "\n" + V5 + "\ninsertion-note(x).\n")

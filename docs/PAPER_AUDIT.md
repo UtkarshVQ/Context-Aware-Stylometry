@@ -59,6 +59,7 @@ feed-forward 512, 32 positions, which also fits a 32-note window. The rebuild us
 | Overlapping windows (stride 8) split at random | likely if windows were shuffled; unstated | split first, window second; effect measured |
 | Windows crossing files | the 7,092 count is consistent with it | windows never cross performances |
 | φ computed from the performed onset | unstated; would encode Δt exactly | φ uses the snapped or score onset; effect measured |
+| Notes listed in performed order within a grid cell | unstated; reveals the sign of Δt | notes sorted by snapped time, then pitch (this rebuild made the mistake first; see PROTOCOL.md) |
 | μ_v including the current or future notes | unstated; reveals v | past-only on the grid track, absent from the score track; effect measured |
 | Normalisation fitted on all data | "population-level parameters" | train split only |
 | Best epoch chosen on the reported set | unstated | validation selects, test is scored once |

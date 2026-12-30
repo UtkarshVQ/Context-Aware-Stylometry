@@ -75,6 +75,10 @@ def centred_mean(v: np.ndarray, k: int = VEL_WINDOW) -> np.ndarray:
 
 
 def grid_frame(notes: np.ndarray, grid: float = GRID_S) -> pd.DataFrame:
+    # Order by snapped time then pitch, as a quantised file would be. Keeping the
+    # performed order within a grid cell would reveal which residual is smaller.
+    cell = np.round(notes[:, 0] / grid)
+    notes = notes[np.lexsort((notes[:, 2], cell))]
     on, dur, pitch, vel = notes.T
     snap = np.round(on / grid) * grid
     mu, muc = causal_mean(vel), centred_mean(vel)

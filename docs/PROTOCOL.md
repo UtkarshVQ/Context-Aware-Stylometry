@@ -16,4 +16,7 @@
 - **Seeds:** 0-4 for main models, 0-2 for ablations. Three more composition splits check split luck.
 - **Metrics:** note-level MAE in ms and MIDI units, Pearson r, SD of predictions relative to targets. 95% intervals
   resample whole composition groups.
+- **Amendment (2026-12-31, after the first grid run):** that run reached 6.83 ms, implausibly good. Notes were listed
+  in performed order, which reveals the sign of the rounding residual when notes share a grid cell. The grid track now
+  orders notes by snapped time, then pitch. The leaky run is kept as `grid_LEAKY_played_order`. The score track never had this problem.
 - The original 7.55 / 10.35 are never used as a target.

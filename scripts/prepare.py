@@ -15,7 +15,8 @@ from groove.splits import assign, build_groups, content_pairs, title_keys  # noq
 
 
 def do_grid(p):
-    return grid_frame(read_midi_notes(p))
+    notes = read_midi_notes(p)
+    return grid_frame(notes), notes[:, 2].astype(np.int64)   # pitches in played order, for content matching
 
 
 def do_score(a):
@@ -63,14 +64,14 @@ def main():
     log["asap_robust"] = len(asap)
 
     with ProcessPoolExecutor(a.workers) as ex:
-        grid = list(ex.map(do_grid, [M / f for f in mae.midi_filename], chunksize=8))
+        grid, played = zip(*ex.map(do_grid, [M / f for f in mae.midi_filename], chunksize=8))
         sc = {hw: list(ex.map(do_score, [(A / f, hw) for f in asap.match_file], chunksize=4))
               for hw in (1.5, 0.75, 3.0)}
     keys = [title_keys(c, t) for c, t in zip(mae.canonical_composer, mae.canonical_title)]
     meta_groups = build_groups(keys)
     for f, fn in zip(asap.folder, asap.midi_filename):
         keys[idx[fn]].add(f"asap|{f}")
-    pairs = content_pairs([g.pitch.to_numpy() for g in grid])
+    pairs = content_pairs(list(played))
     cross = [p for p in pairs if meta_groups[p[0]] != meta_groups[p[1]]]
     cross_set = set(cross)
     groups = build_groups(keys, pairs)
