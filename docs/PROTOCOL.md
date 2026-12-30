@@ -1,0 +1,19 @@
+# Protocol, fixed before training
+
+- **Split:** 70/15/15 by note count over composition groups, split seed 0. Groups join performances sharing a
+  composer+title, a composer+catalogue number, an (n)ASAP folder, or at least 20 twelve-note pitch shingles.
+- **Score-track targets:** Δt = performed onset minus a local-linear tempo curve (tricube, half width 1.5 s at the
+  median tempo). Δv = velocity minus that performance's mean velocity. The tempo curve and mean velocity are
+  given to every method: the task is note-level detail, not overall tempo or loudness.
+- **Exclusions:** performances marked non-robust by (n)ASAP, grace notes, notes over 0.5 s from the curve.
+- **Score-track inputs:** φ, ln(score duration), one tempo per performance (replaces μ_v, which quantised MIDI
+  does not have), pitch class, octave.
+- **Grid-track inputs:** snapped φ, ln(performed duration), past-only μ_v (16 notes), pitch class, octave.
+  Δv = velocity minus μ_v.
+- **Models:** GrooveTransformer (613,710 parameters) and a one-layer LSTM (hidden 96). Same inputs, windows, loss and optimiser.
+- **Training:** L1 loss on z-scored targets, equal weights, AdamW, lr 3e-4, weight decay 0.01, batch 512, dropout 0.1,
+  50 epochs, patience 10 on validation loss, bf16 autocast. No hyperparameter search.
+- **Seeds:** 0-4 for main models, 0-2 for ablations. Three more composition splits check split luck.
+- **Metrics:** note-level MAE in ms and MIDI units, Pearson r, SD of predictions relative to targets. 95% intervals
+  resample whole composition groups.
+- The original 7.55 / 10.35 are never used as a target.
