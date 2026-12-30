@@ -1,0 +1,71 @@
+{
+ "config": {
+  "name": "curve_wide",
+  "track": "score",
+  "model": "transformer",
+  "seed": 0,
+  "split_seed": 0,
+  "feats": [
+   "phi",
+   "log_dur",
+   "log_spb"
+  ],
+  "targets": [
+   "dt",
+   "dv"
+  ],
+  "loss_weights": [
+   1.0,
+   1.0
+  ],
+  "ctx": 32,
+  "causal": true,
+  "use_pos": true,
+  "use_pitch": true,
+  "data_tag": "_wide",
+  "random_windows": false,
+  "epochs": 50,
+  "patience": 10,
+  "batch": 512,
+  "lr": 0.0003,
+  "wd": 0.01,
+  "drop": 0.1
+ },
+ "params": 613710,
+ "best_epoch": 4,
+ "epochs_run": 14,
+ "val_history": [
+  1.3445379734039307,
+  1.3373045921325684,
+  1.333345651626587,
+  1.3259799480438232,
+  1.335359811782837,
+  1.3309638500213623,
+  1.3556877374649048,
+  1.3429986238479614,
+  1.3546142578125,
+  1.3557765483856201,
+  1.3560068607330322,
+  1.3537300825119019,
+  1.3608349561691284,
+  1.3663179874420166
+ ],
+ "val": {
+  "timing_mae": 50.26178658870976,
+  "timing_r": 0.07560408683683008,
+  "timing_sd_ratio": 0.09918966874311087,
+  "velocity_mae": 11.760333974762341,
+  "velocity_r": 0.45144635088297885,
+  "velocity_sd_ratio": 0.5866953531048172
+ },
+ "test": {
+  "timing_mae": 66.82496013933002,
+  "timing_r": 0.07393714699497643,
+  "timing_sd_ratio": 0.0882097064524183,
+  "velocity_mae": 12.294565472240153,
+  "velocity_r": 0.3646059370121506,
+  "velocity_sd_ratio": 0.6021022703894323
+ },
+ "seconds": 42.3018434047699,
+ "peak_vram_mb": 657.72607421875
+}
