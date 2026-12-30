@@ -40,12 +40,13 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 let mem = null;
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return mem; } };
 const save = () => { mem = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
-let S = load(), audio = null;
+let S = load(), turn = 0;
+const player = new Audio();   // one shared player: browsers limit how many can exist
 const known = new Set(TRIALS.flatMap(t => t.clips));
 if (S && !S.trials.every(t => t.clips.every(c => known.has(c)))) S = null;   // clips were re-rendered
 
 function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
-function stop() { if (audio) { audio.pause(); audio = null; } document.querySelectorAll(".clip").forEach(c => { c.classList.remove("playing"); const b = c.querySelector("button"); b.textContent = b.dataset.play; }); }
+function stop() { turn++; player.pause(); document.querySelectorAll(".clip").forEach(c => { c.classList.remove("playing"); const b = c.querySelector("button"); b.textContent = b.dataset.play; }); }
 
 function intro() {
   const exp = el("select", { id: "exp" });
@@ -88,11 +89,12 @@ function trial() {
     const card = el("div", { className: "clip" }, b, el("label", { htmlFor: "r" + i, textContent: name }), r, out);
     b.onclick = () => {
       const was = card.classList.contains("playing"); stop(); if (was) return;
-      const a = audio = new Audio("clips/" + c + ".mp3");
+      const mine = turn;
+      player.src = "clips/" + c + ".mp3";
       card.classList.add("playing"); b.textContent = "Stop";
-      a.onended = () => { t.plays[c] = (t.plays[c] || 0) + 1; save(); if (audio === a) stop(); check(); };
-      const fail = () => { if (audio === a) { stop(); note.textContent = "This clip could not be played. Check that the clips folder is next to this page."; } };
-      a.onerror = fail; a.play().catch(fail);
+      player.onended = () => { if (mine !== turn) return; t.plays[c] = (t.plays[c] || 0) + 1; save(); stop(); check(); };
+      const fail = () => { if (mine === turn) { stop(); note.textContent = "This clip could not be played. Check that the clips folder is next to this page."; } };
+      player.onerror = fail; player.play().catch(fail);
     };
     return card;
   });
