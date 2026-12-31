@@ -1,14 +1,39 @@
-# Results and comparison with the original report
+# How much of a pianist's expression can be predicted from the score?
 
-## Findings
+## Summary
 
-1. **Note-level timing was not predictable from these score features.** On held-out compositions the transformer scores
-   43.99 ms; leaving notes on the tempo curve scores 44.02 ms (difference -0.02, 95% interval -0.21 to 0.12).
-2. **Velocity was partly predictable.** MAE falls from 13.15 to 12.28 MIDI units (difference 0.87, interval 0.21 to 1.70).
-3. **The transformer did not beat a small LSTM** on the score track, for timing or velocity, despite nine times the parameters. It
-   did on the reconstruction of the original target: 7.07 against 7.38 ms, and 7.67 against 8.19 velocity units.
-4. **The original 7.55 ms cannot be read as human timing accuracy.** Its target is rounding error on an arbitrary clock.
+1. **The original 7.55 ms timing result is not evidence of human timing.** Its target is rounding error on an arbitrary clock, where doing
+   nothing scores 7.8 ms.
+2. **Pianists agree with each other a lot.** The average of other pianists cuts velocity error by 50%, timing error by 31% and tempo error by 59%.
+3. **The model captures part of the loudness and almost no timing.** On held-out pieces velocity error falls from 13.15 to 12.28 MIDI units
+   (difference 0.87, 95% interval 0.21 to 1.70). Timing is 43.99 against 44.02 ms (difference -0.02, interval -0.21 to 0.12).
+4. **The transformer did not beat a small LSTM** on this task, despite nine times the parameters. It did on the reconstruction of the
+   original target: 7.07 against 7.38 ms, and 7.67 against 8.19 velocity units.
 5. **The split decides the headline.** Shuffling windows across pieces makes the same model look far better.
+
+The question in the title was chosen after the main results were known. The test-set numbers were fixed before that and have not changed.
+
+## How much is there to predict?
+
+![Model against other pianists](../results/figures/pianist_gap.png)
+
+Each performance was predicted from the average of at least two other pianists playing the same piece
+([script](../scripts/pianist_agreement.py)). This part is exploratory and uses only training and validation pieces.
+
+| Error reduction against doing nothing (95% interval) | Main model, seed 0 | Other pianists |
+|---|---|---|
+| Velocity | 14% (7 to 16) | 50% (37 to 54) |
+| Note timing | 0.7% (0.2 to 2.7) | 31% (14 to 36) |
+| Tempo per beat | not modelled | 59% (29 to 65) |
+
+These are 9 validation pieces, 40 performances and only 7 composition groups, so the intervals are wide. The 41 training pieces with enough
+pianists give similar agreement (44%, 30% and 63%). The agreement is not an accident of the method: pairing each note with the
+wrong note removes it, no two recordings are near-duplicates, and it remains (r = 0.60) when deviations over 100 ms are dropped.
+
+Other pianists know the piece and its performance tradition. Their agreement is a reference point, not a guaranteed target for
+a model that sees only the score.
+
+## Held-out results
 
 ![Main result](../results/figures/score_main.png)
 
@@ -113,21 +138,9 @@ The velocity gain repeats in every split. The best timing gain is 1.3% (LSTM, sp
 | 1.5 s (main) | 44.02 | 43.99 |
 | 3 s | 66.75 | 66.78 ± 0.09 |
 
-## Follow-up: how much is there to predict? (exploratory)
+## Pilot: does richer score information help? (exploratory)
 
 Added on 2026-12-31, after the main results. It uses only training and validation pieces; the test set was not scored.
-
-**Pianists agree with each other far more than the model agrees with them.** Each performance was predicted from the average of at least
-two other pianists playing the same piece ([script](../scripts/pianist_agreement.py); 9 validation pieces, 40 performances).
-
-| Error reduction against doing nothing | Main model (seed 0) | Other pianists |
-|---|---|---|
-| Note timing | 0.7% | 31% |
-| Velocity | 14% | 50% |
-| Tempo per beat | not modelled | 60% |
-
-So finding 1 is about this model and its inputs. It does not mean timing is random. Other pianists have heard the piece's
-performance tradition, so their agreement is a reference point, not a guaranteed target for a score-only model.
 
 **Richer score information helps loudness a lot, and timing and tempo little** ([script](../scripts/pilot_score_context.py); 3 seeds, all 71 validation performances).
 

@@ -54,6 +54,13 @@ def consensus(f, c):
     f = f[f["size"] >= 3]
     return f.assign(o=(f["sum"] - f.w) / (f["size"] - 1))
 
+def gain_interval(e, e0, g, n=2000):
+    """95% interval for the % error reduction, resampling whole composition groups."""
+    u, i = np.unique(g, return_inverse=True)
+    a, b = np.bincount(i, e), np.bincount(i, e0)
+    r = np.random.default_rng(0).integers(0, len(u), (n, len(u)))
+    return np.percentile(100 * (1 - a[r].sum(1) / b[r].sum(1)), [2.5, 97.5]).tolist()
+
 out = {}
 print(f"{'target':34s} split pieces perfs      n   none consensus  gain%    r | model gain%    r")
 for name, f, c, mc in (("timing, all notes (ms)", notes, "dt", "mt"), ("timing, whole chord (ms)", onsets, "dt_on", "mt_on"),
@@ -70,11 +77,39 @@ for name, f, c, mc in (("timing, all notes (ms)", notes, "dt", "mt"), ("timing, 
              "consensus": (y - o).abs().mean(), "r": np.corrcoef(y, h.o)[0, 1], "shrink": k,
              "per_piece_r": [round(np.corrcoef(z[c], z.o)[0, 1], 3) for _, z in h.groupby("piece")]}
         r["gain_pct"] = 100 * (1 - r["consensus"] / r["none"])
+        g = d.group.to_numpy()[h.perf]
+        r["groups"], r["gain_ci"] = len(np.unique(g)), gain_interval((y - o).abs(), y.abs(), g)
         txt = ""
         if sp == "val" and mc:
             r["model"] = (y - h[mc]).abs().mean(); r["model_r"] = np.corrcoef(y, h[mc])[0, 1]
             r["model_gain_pct"] = 100 * (1 - r["model"] / r["none"])
+            r["model_gain_ci"] = gain_interval((y - h[mc]).abs(), y.abs(), g)
             txt = f"{r['model']:6.2f} {r['model_gain_pct']:5.1f} {r['model_r']:5.2f}"
         out[f"{name} | {sp}"] = r
         print(f"{name:34s} {sp:5s} {r['pieces']:4d} {r['performances']:5d} {r['n']:8d} {r['none']:6.2f} {r['consensus']:8.2f} {r['gain_pct']:6.1f} {r['r']:5.2f} | {txt}  median piece r {np.median(r['per_piece_r']):.2f}")
 (ROOT / "results/pianist_agreement.json").write_text(json.dumps(out, indent=1, default=float))
+
+import matplotlib  # noqa: E402
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+INK, MUTE, GRID, BLUE = "#191919", "#666666", "#e7e7e7", "#257de0"
+plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.edgecolor": GRID, "xtick.color": MUTE, "axes.labelcolor": MUTE})
+fig, ax = plt.subplots(figsize=(8.6, 3.5))
+rows = [("Loudness of each note", "velocity, all notes"), ("Timing of each note", "timing, all notes (ms)"), ("Tempo of each beat", "tempo per beat (%)")]
+for y, (lab, k) in zip((2, 1, 0), rows):
+    r = out[k + " | val"]
+    for v, ci, c, dy, w in ((r["gain_pct"], r["gain_ci"], "#8a8a8a", .17, "other pianists"), (r.get("model_gain_pct"), r.get("model_gain_ci"), BLUE, -.17, "this model")):
+        if v is None:
+            ax.text(1, y + dy, "not modelled", va="center", fontsize=9, color=MUTE)
+            continue
+        ax.barh(y + dy, v, .28, color=c)
+        ax.plot(ci, [y + dy] * 2, color=INK, lw=1.2)
+        ax.text(max(ci[1], v) + 1, y + dy, f"{v:.0f}%" if v > 2 else f"{v:.1f}%", va="center", fontsize=9.5)
+ax.set_yticks([2, 1, 0], [q[0] for q in rows]); ax.tick_params(length=0); ax.set_xlim(0, 75); ax.set_ylim(-.45, 2.45); ax.set_axisbelow(True); ax.grid(axis="x", color=GRID)
+for q in ("top", "right", "left"): ax.spines[q].set_visible(False)
+ax.set_xlabel("Error reduction against no humanisation (%)")
+ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color="#8a8a8a"), plt.Rectangle((0, 0), 1, 1, color=BLUE)],
+          labels=["Average of other pianists", "GrooveTransformer, original inputs"], frameon=False, fontsize=9, loc="lower center", bbox_to_anchor=(.42, 1), ncols=2)
+v = out["velocity, all notes | val"]
+fig.text(.01, .01, f"{v['pieces']} validation pieces, {v['performances']} performances. Lines: 95% interval over {v['groups']} composition groups.", fontsize=8.5, color=MUTE)
+fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(ROOT / "results/figures/pianist_gap.png", dpi=160)
