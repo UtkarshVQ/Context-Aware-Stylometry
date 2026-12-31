@@ -131,6 +131,9 @@ stopped and restarted.
 
 ## Licences
 
+The code is under the [MIT licence](LICENSE). That does not cover the trained models, audio clips or data derived from the datasets
+(`models/`, `audio/`, `listening/clips/`, and note and performance tables in `analysis/` and `results/`):
+
 [MAESTRO](https://magenta.tensorflow.org/datasets/maestro) (Hawthorne et al., 2019) and [(n)ASAP](https://github.com/CPJKU/asap-dataset)
 (Foscarin et al., 2020; Peter et al., 2023) are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), so treat the model, clips and derived data as **non-commercial, share-alike**. The piano
 sound is Salamander Grand Piano by Alexander Holm (CC BY 3.0), packaged by FreePats.
