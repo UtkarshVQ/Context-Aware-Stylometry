@@ -33,14 +33,16 @@ def test_render_timing_velocity_and_pedal(piano):
 
 def test_listening_set_is_complete_and_blind(processed):
     d = processed / "listening"
-    key = json.loads((d / "answer_key.json").read_text())["clips"]
-    trials = json.loads((d / "trials.js").read_text().split("=", 1)[1].strip(" ;\n"))
+    from analyze_listening import read_js
+    from make_dynamics_audio import CONDITIONS
+    key, trials = read_js(d / "reveal.js")["clips"], read_js(d / "trials.js")
     ids = [c for t in trials for c in t["clips"]]
     assert sorted(ids) == sorted(key) == sorted(p.stem for p in (d / "clips").glob("*.mp3"))
     for t in trials:
-        assert sorted(key[c]["condition"] for c in t["clips"]) == ["average", "human", "lstm", "none", "transformer"]
+        assert sorted(key[c]["condition"] for c in t["clips"]) == sorted(CONDITIONS)
     page = (d / "index.html").read_text(encoding="utf-8") + (d / "trials.js").read_text()
-    assert not any(w in page.lower() for w in ("answer_key", "transformer", "lstm", "condition"))
+    assert not any(w in page.lower() for w in ("transformer", "lookup", "boosted", "new_model"))
+    assert '<script src="reveal.js"' not in page                  # loaded only after the last rating
 
 
 def test_clips_have_equal_loudness_and_no_heavy_clipping(processed):
@@ -53,10 +55,12 @@ def test_clips_have_equal_loudness_and_no_heavy_clipping(processed):
 
 def test_rating_analysis(tmp_path):
     from analyze_listening import summary, tidy
-    conds = ["none", "human", "transformer"]
+    conds = ["flat", "human", "new_model"]
     key = {f"c{t}{c}": {"trial": t, "condition": c} for t in (1, 2) for c in conds}
     for i in range(4):
         (tmp_path / f"{i}.json").write_text(json.dumps({"id": str(i), "experience": "some", "finished": "x", "trials": [
-            {"trial": t, "ratings": {f"c{t}none": 20 + i, f"c{t}human": 80 + i, f"c{t}transformer": 50 + i}} for t in (1, 2)]}))
+            {"trial": t, "ratings": {f"c{t}flat": 20 + i, f"c{t}human": 80 + i, f"c{t}new_model": 50 + i}} for t in (1, 2)]}))
+    late = json.loads((tmp_path / "0.json").read_text()) | {"id": "late", "earlier_tests": 1}
+    (tmp_path / "late.json").write_text(json.dumps(late))
     means, diffs = summary(tidy(sorted(tmp_path.glob("*.json")), key))
-    assert means["human"][0] == 81.5 and diffs["transformer - none"] == (30.0, [30.0, 30.0])
+    assert means["human"][0] == 81.5 and diffs["new_model - flat"] == (30.0, [30.0, 30.0])

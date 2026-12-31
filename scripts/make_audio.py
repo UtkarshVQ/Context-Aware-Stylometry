@@ -1,13 +1,12 @@
-"""Render blind-test clips and named before/after samples from test compositions.
+"""Choose the listening excerpts from test compositions and render the first model's before/after samples.
 
 Every version of an excerpt shares notes, tempo curve, durations and pedal.
 Only note timing and velocity differ. Excerpts are drawn at random (fixed seed),
-not picked by ear. Needs a piano SoundFont, see README.
+not picked by ear. make_dynamics_audio.py reuses them for the blind test.
+Needs a piano SoundFont, see README.
 """
 import argparse
 import json
-import secrets
-import shutil
 import sys
 from pathlib import Path
 
@@ -19,10 +18,10 @@ import tinysoundfont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from groove.engine import Config, Store, baselines  # noqa: E402
+from groove.engine import Config, Store  # noqa: E402
 
 SR, SECONDS, N_EXCERPTS = 44100, 15.0, 8
-CONDITIONS = ("none", "average", "lstm", "transformer", "human")
+SAMPLES = {"none": "1_before_no_humanisation", "transformer": "2_after_groovetransformer", "human": "3_human_performance"}
 
 
 def pedal_events(path):
@@ -99,19 +98,17 @@ def main():
     te = s.notes("test")
     row = np.full(len(s.perf), -1)
     row[te] = np.arange(len(te))
-    off = {"none": np.zeros((len(te), 2)), "average": baselines(s)["avg_beat_position"], "human": s.y[te],
-           "lstm": np.load(ROOT / "runs/lstm_s0_test.npy"), "transformer": np.load(ROOT / "runs/transformer_s0_test.npy")}
+    off = {"none": np.zeros((len(te), 2)), "human": s.y[te],
+           "transformer": np.load(ROOT / "runs/transformer_s0_test.npy")}
     rng = np.random.default_rng(a.seed)
     folders = rng.permutation(sorted(idx[idx.split0 == "test"].folder.unique()))
-    clips, samples = ROOT / "listening/clips", ROOT / "audio/samples"
-    for d in (clips, samples):
-        shutil.rmtree(d, ignore_errors=True)
-        d.mkdir(parents=True)
+    samples = ROOT / "audio/samples"
+    samples.mkdir(parents=True, exist_ok=True)
     synth = tinysoundfont.Synth(samplerate=SR, gain=-6)
     sfid = synth.sfload(str(font))
-    trials, key, info = [], {}, []
+    info = []
     for folder in folders:
-        if len(trials) == N_EXCERPTS:
+        if len(info) == N_EXCERPTS:
             break
         p = int(rng.choice(np.flatnonzero((idx.folder == folder) & (idx.split0 == "test"))))
         i = np.arange(s.off[p], s.off[p + 1])
@@ -128,26 +125,18 @@ def main():
         j = i[k]
         t0 = float(ref[k].min()) - .25
         ped = pedal_events(asap / idx.midi_performance[p])
-        n, opts = len(trials) + 1, []
+        n = len(info) + 1
         piece = f"{idx.composer[p]}: {idx.title[p].replace('_', ' ')}"
-        for c in CONDITIONS:
+        for c in SAMPLES if n <= 3 else ():
             o = off[c][row[j]]
             x = render(synth, sfid, s.a["ref_s"][j] + o[:, 0], (s.a["p_off"] - s.a["p_on"])[j], s.pitch[j],
                        idx.mean_vel[p] + o[:, 1], ped, t0)
             x *= .06 / np.sqrt((x ** 2).mean())              # equal loudness, so volume gives nothing away
             x = np.clip(x, -1, 1)
-            cid = secrets.token_hex(6)
-            sf.write(clips / f"{cid}.mp3", x, SR, format="MP3", subtype="MPEG_LAYER_III")
-            opts.append(cid)
-            key[cid] = {"trial": n, "condition": c}
-            if n <= 3 and c in ("none", "transformer", "human"):
-                tag = {"none": "1_before_no_humanisation", "transformer": "2_after_groovetransformer", "human": "3_human_performance"}[c]
-                sf.write(samples / f"excerpt{n}_{tag}.mp3", x, SR, format="MP3", subtype="MPEG_LAYER_III")
-        trials.append({"trial": n, "clips": sorted(opts)})
+            sf.write(samples / f"excerpt{n}_{SAMPLES[c]}.mp3", x, SR, format="MP3", subtype="MPEG_LAYER_III")
         info.append({"trial": n, "piece": piece, "performance": idx.midi_performance[p], "start_s": round(t0, 2), "notes": len(j)})
         print(info[-1], flush=True)
-    (ROOT / "listening/trials.js").write_text("window.TRIALS = " + json.dumps(trials) + ";\n")
-    (ROOT / "listening/answer_key.json").write_text(json.dumps({"excerpts": info, "clips": key}, indent=1))
+    (ROOT / "results/listening_excerpts.json").write_text(json.dumps(info, indent=1) + "\n")
 
 
 if __name__ == "__main__":

@@ -56,12 +56,13 @@ scored on the test pieces once.
 
 ## Listen
 
-- Dynamics model, before, after and human (only loudness differs): [audio/dynamics/](audio/dynamics/)
+- **Blind test, about 15 minutes:** download the repository and open `listening/index.html` in a browser. Each of 8 excerpts has five versions that
+  differ only in loudness: flat, a simple lookup, the first model, the dynamics model and the pianist. The page shows which was which, next to
+  your ratings, once you finish. Take it before opening the named clips below, which use three of the same excerpts.
+- Dynamics model, before, after and human: [audio/dynamics/](audio/dynamics/)
 - First model, before, after and human: [audio/samples/](audio/samples/)
-- Blind test of the first model: open `listening/index.html` in a browser. To run it with other people, share the `listening` folder
-  **without `answer_key.json`**. Then unblind the files they send back:
 
-  `python scripts/analyze_listening.py "ratings_*.json"`
+To combine the result files that listeners send back: `python scripts/analyze_listening.py "ratings_*.json"`
 
 No listening test has been run yet, so nothing here shows how the output sounds to people.
 
@@ -106,9 +107,9 @@ python scripts/pilot_score_context.py     # score-markings pilot
 python scripts/prepare_dynamics.py        # score markings and context
 python scripts/tune_dynamics.py --simple 0   # also 1 to 4; then tune_trees.py 0 to 4, tune_dynamics.py 0/1, tune_blend.py 0/1
 python scripts/test_dynamics.py           # one test run; delete results/dynamics_test.json to repeat it
-python scripts/make_dynamics_audio.py
 python scripts/export_r.py                # CSVs for analysis/timing_eda.Rmd
-python scripts/make_audio.py              # new clips and a new answer key
+python scripts/make_audio.py              # chooses the excerpts; first model's samples
+python scripts/make_dynamics_audio.py     # dynamics samples and new blind-test clips
 python -m pytest -q
 ```
 
@@ -126,9 +127,10 @@ stopped and restarted.
 | `groove/`, `scripts/`, `tests/` | code |
 | `results/` | one JSON per run, tables, figures, split assignments |
 | `analysis/timing_eda.Rmd` | R notebook (not yet run: R was not available) |
-| `docs/original/` | the original report |
+| `listening/` | blind listening test |
 
 ## Licences
 
-MAESTRO and (n)ASAP are CC BY-NC-SA 4.0, so treat the model, clips and derived data as **non-commercial, share-alike**. The piano
+[MAESTRO](https://magenta.tensorflow.org/datasets/maestro) (Hawthorne et al., 2019) and [(n)ASAP](https://github.com/CPJKU/asap-dataset)
+(Foscarin et al., 2020; Peter et al., 2023) are [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), so treat the model, clips and derived data as **non-commercial, share-alike**. The piano
 sound is Salamander Grand Piano by Alexander Holm (CC BY 3.0), packaged by FreePats.

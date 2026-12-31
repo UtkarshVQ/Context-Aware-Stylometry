@@ -195,7 +195,7 @@ so it is still cautious. The average loudness of each performance is taken as gi
 ## Limits of this study
 
 - MAE rewards safe averages, and there are many valid ways to play a piece. A model could sound human and score badly here, or the
-  reverse. **The blind listening test is built but has not been run.**
+  reverse. **The blind listening test of the dynamics model is built, but nobody has taken it yet.**
 - The first study's features follow the original, so it does not show that timing is unpredictable in general.
 - The dynamics model was tested on pieces already used to score the first study. It was not tuned on them, but they are not a fresh set.
 - Compositions are separated between splits; performers are not.

@@ -1,0 +1,58 @@
+[
+ {
+  "trial": 1,
+  "piece": "Balakirev: Islamey",
+  "performance": "Balakirev/Islamey/CHEN10M.mid",
+  "start_s": 218.62,
+  "notes": 58
+ },
+ {
+  "trial": 2,
+  "piece": "Schubert: Moment musical no 3",
+  "performance": "Schubert/Moment_musical_no_3/Tetzloff09M.mid",
+  "start_s": 2.93,
+  "notes": 151
+ },
+ {
+  "trial": 3,
+  "piece": "Liszt: Transcendental Etudes 5",
+  "performance": "Liszt/Transcendental_Etudes/5/Huang16M.mid",
+  "start_s": 141.49,
+  "notes": 304
+ },
+ {
+  "trial": 4,
+  "piece": "Bach: Fugue bwv 884",
+  "performance": "Bach/Fugue/bwv_884/LiA01M.mid",
+  "start_s": 30.9,
+  "notes": 179
+ },
+ {
+  "trial": 5,
+  "piece": "Bach: Fugue bwv 873",
+  "performance": "Bach/Fugue/bwv_873/Lisiecki13M.mid",
+  "start_s": 62.92,
+  "notes": 173
+ },
+ {
+  "trial": 6,
+  "piece": "Chopin: Barcarolle",
+  "performance": "Chopin/Barcarolle/LeeSH05M.mid",
+  "start_s": 193.94,
+  "notes": 111
+ },
+ {
+  "trial": 7,
+  "piece": "Bach: Prelude bwv 868",
+  "performance": "Bach/Prelude/bwv_868/GonzalezJ05M.mid",
+  "start_s": 47.36,
+  "notes": 97
+ },
+ {
+  "trial": 8,
+  "piece": "Schumann: Kreisleriana 1",
+  "performance": "Schumann/Kreisleriana/1/Yarden09M.mid",
+  "start_s": 100.54,
+  "notes": 129
+ }
+]

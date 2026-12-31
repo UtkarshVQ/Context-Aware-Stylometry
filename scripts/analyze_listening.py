@@ -17,6 +17,9 @@ def tidy(files, key):
         if not d.get("finished") or d["id"] in seen:
             print("skipped (unfinished or duplicate):", f)
             continue
+        if d.get("earlier_tests"):
+            print("skipped (answers had already been shown in that browser):", f)
+            continue
         seen.add(d["id"])
         for t in d["trials"]:
             for c, r in t["ratings"].items():
@@ -26,14 +29,18 @@ def tidy(files, key):
     return pd.DataFrame(rows, columns=["listener", "experience", "trial", "condition", "rating"])
 
 
-def summary(df, n=5000, seed=0):
+def read_js(path):
+    return json.loads(Path(path).read_text(encoding="utf-8").split("=", 1)[1].strip(" ;\n"))
+
+
+def summary(df, main="new_model", n=5000, seed=0):
     """Listener means; intervals resample listeners. Differences are paired."""
     m = df.pivot_table(index="listener", columns="condition", values="rating")
     r = np.random.default_rng(seed).integers(0, len(m), (n, len(m)))
     ci = lambda v: np.percentile(v[r].mean(1), [2.5, 97.5]).round(1).tolist() if len(v) > 1 else [None, None]
     means = {c: (round(m[c].mean(), 1), ci(m[c].to_numpy())) for c in m}
-    diffs = {f"transformer - {c}": (round((m.transformer - m[c]).mean(), 1), ci((m.transformer - m[c]).to_numpy()))
-             for c in m if c != "transformer"}
+    diffs = {f"{main} - {c}": (round((m[main] - m[c]).mean(), 1), ci((m[main] - m[c]).to_numpy()))
+             for c in m if c != main}
     return means, diffs
 
 
@@ -41,7 +48,7 @@ if __name__ == "__main__":
     files = [f for a in sys.argv[1:] for f in glob.glob(a)]
     if not files:
         sys.exit(__doc__)
-    df = tidy(files, json.loads((ROOT / "listening/answer_key.json").read_text())["clips"])
+    df = tidy(files, read_js(ROOT / "listening/reveal.js")["clips"])
     if df.empty:
         sys.exit("no finished tests found")
     print(df.listener.nunique(), "listeners")

@@ -26,6 +26,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .playing{border-color:var(--acc)}
 select{font:inherit;padding:8px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:block;margin:4px 0 16px;max-width:100%}
 progress{width:100%;height:6px;accent-color:var(--acc);margin:0 0 20px}
+.scroll{overflow-x:auto;margin:0 0 24px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}
+h2{font-size:1.15rem;margin:28px 0 8px}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
 @media (max-width:480px){.clip{grid-template-columns:1fr 3.2em}.clip button{grid-row:auto;grid-column:1/3}.clip label{grid-column:1/3}.clip input{grid-column:1}.clip output{grid-row:auto;grid-column:2}}
 </style>
@@ -35,9 +40,10 @@ progress{width:100%;height:6px;accent-color:var(--acc);margin:0 0 20px}
 <script src="trials.js"></script>
 <script>
 "use strict";
-const KEY = "piano-listening-v1", app = document.getElementById("app");
+const KEY = "piano-listening-v2", SEEN = KEY + "-seen", app = document.getElementById("app");
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-let mem = null;
+let mem = null, seen = 0;
+const seenCount = () => { try { return +localStorage.getItem(SEEN) || seen; } catch { return seen; } };
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return mem; } };
 const save = () => { mem = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 let S = load(), turn = 0;
@@ -54,15 +60,15 @@ function intro() {
   const go = el("button", { className: "main", textContent: "Start", disabled: true });
   exp.onchange = () => go.disabled = !exp.value;
   go.onclick = () => {
-    S = { id: Math.random().toString(16).slice(2, 10), experience: exp.value, started: new Date().toISOString(), at: 0,
+    S = { id: Math.random().toString(16).slice(2, 10), experience: exp.value, earlier_tests: seenCount(), started: new Date().toISOString(), at: 0,
           trials: shuffle(TRIALS).map(t => ({ trial: t.trial, clips: shuffle(t.clips), ratings: {}, plays: {} })) };
     save(); trial();
   };
   app.replaceChildren(el("h1", { textContent: "How human does this piano playing sound?" }),
-    el("p", { textContent: `You will hear ${TRIALS.length} short piano excerpts. Each comes in ${TRIALS[0].clips.length} versions with the same notes but different timing and loudness from note to note.` }),
+    el("p", { textContent: `You will hear ${TRIALS.length} short piano excerpts. Each comes in ${TRIALS[0].clips.length} versions with the same notes and the same timing. Only how loud each note is, compared with the others, changes.` }),
     el("p", { textContent: "Rate how much each version sounds like a person playing. Some versions may sound almost the same, and equal ratings are fine." }),
-    el("p", { textContent: "It takes about 15 minutes. Use headphones, in a quiet place. You can stop and return later in this browser." }),
-    el("p", { className: "mute", textContent: "Your ratings stay on this device until you save the results file at the end. No name or contact details are asked for." }),
+    el("p", { textContent: "It takes about 15 minutes, and you see which version was which at the end. Use headphones, in a quiet place. You can stop and return later in this browser." }),
+    el("p", { className: "mute", textContent: "Your ratings stay on this device unless you save the results file and send it to someone. No name or contact details are asked for." }),
     el("label", { htmlFor: "exp", textContent: "Your experience with music" }), exp, go);
 }
 
@@ -111,11 +117,35 @@ function done() {
   const text = JSON.stringify(S, null, 1);
   const a = el("button", { className: "main", textContent: "Save results file" });
   a.onclick = () => { const u = URL.createObjectURL(new Blob([text], { type: "application/json" })); el("a", { href: u, download: `ratings_${S.id}.json` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+  const box = el("div");
   const again = el("button", { textContent: "Start over for a new listener" });
-  again.onclick = () => { if (confirm("Delete these ratings from this browser? Save the results file first.")) { S = null; try { localStorage.removeItem(KEY); } catch {} intro(); } };
+  again.onclick = () => { if (confirm("Delete these ratings from this browser? Save the results file first. A test taken after seeing the answers is marked and left out of the analysis.")) { S = null; try { localStorage.removeItem(KEY); } catch {} intro(); } };
   app.replaceChildren(el("h1", { textContent: "Thank you, that's everything" }),
-    el("p", { textContent: "Save the results file and send it to the person who asked you to take the test." }),
-    el("div", { className: "row" }, a, again));
+    el("p", { textContent: "If someone asked you to take this test, save the results file and send it to them." }),
+    el("div", { className: "row" }, a, again), box);
+  const show = () => reveal(box);
+  if (window.REVEAL) return show();
+  const s = el("script", { src: "reveal.js", onload: show, onerror: () => box.replaceChildren(el("p", { textContent: "The answers could not be loaded. Your ratings are safe, so save the results file." })) });
+  document.head.append(s);
+}
+
+function table(head, rows) {
+  const tr = (cells, tag) => el("tr", {}, ...cells.map(c => el(tag, { textContent: c })));
+  return el("div", { className: "scroll" }, el("table", {}, el("thead", {}, tr(head, "th")), el("tbody", {}, ...rows.map(r => tr(r, "td")))));
+}
+
+function reveal(box) {
+  if (!S.revealed) { S.revealed = true; save(); seen = seenCount() + 1; try { localStorage.setItem(SEEN, seen); } catch {} }
+  const R = window.REVEAL, kinds = Object.keys(R.labels), got = {};
+  S.trials.forEach(t => t.clips.forEach(c => { const k = R.clips[c]; (got[k.condition] ??= {})[k.trial] = t.ratings[c]; }));
+  const mean = k => { const v = Object.values(got[k]); return v.reduce((a, b) => a + b, 0) / v.length; };
+  const order = [...kinds].sort((a, b) => mean(b) - mean(a)), short = k => R.labels[k].split(":")[0];
+  box.replaceChildren(el("h2", { textContent: "Which version was which" }),
+    el("p", { textContent: `The error column is separate from your ratings. It is how far each version's loudness was from the pianist's, on average, over all ${R.performances} test performances (MIDI units, lower is closer).` }),
+    table(["Version", "Your average rating", "Measured error"], order.map(k => [R.labels[k], mean(k).toFixed(0), k === "human" ? "-" : R.error[k].toFixed(2)])),
+    el("h2", { textContent: "Your rating for each excerpt" }),
+    table(["Excerpt", ...order.map(short)], Object.keys(R.pieces).map(t => [R.pieces[t], ...order.map(k => got[k][t])])),
+    el("p", { className: "mute", textContent: "One person's ratings vary a lot, so they can't show by themselves which version is better. The recordings are by pianists in the MAESTRO dataset, replayed on a sampled piano." }));
 }
 S ? trial() : intro();
 </script>
