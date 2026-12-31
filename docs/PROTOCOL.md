@@ -37,4 +37,5 @@
 - **It works if both hold on the test set:** the main model's MAE is below that of (1) the original transformer and (2) the marking-and-octave
   lookup, with 95% intervals over composition groups that exclude zero.
 - **Planned breakdowns:** performances with and without written dynamics; the average of other pianists, on pieces with three or more.
+- **Note added after the run:** the comparison listed above covers 32 entries including the simple baselines, not 28. Nothing else changed.
 - **One scoring run.** `scripts/test_dynamics.py` stops if its result file exists.

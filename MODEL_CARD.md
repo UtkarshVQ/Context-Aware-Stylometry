@@ -1,4 +1,22 @@
-# Model card: GrooveTransformer (score track, seed 0)
+# Model cards
+
+Two models are included. **Use the dynamics model** if you have sheet music.
+
+# 1. Dynamics model
+
+`models/dynamics_trees_s0.joblib`: gradient-boosted trees (scikit-learn 1.6.1), seed 0, chosen in advance.
+A joblib file can run code when loaded, so only load copies you trust.
+
+- **Input:** a MusicXML piano score. **Output:** a loudness (MIDI velocity) offset for each note. It does not change timing.
+- **It reads:** pitch, rhythm, metre, chord role, neighbouring notes, dynamics, hairpins, accents, articulation, rit. and tempo words, and a tempo you give.
+- **Trained on:** 290 performances, 777,401 notes, from MAESTRO aligned to scores by (n)ASAP.
+- **On 60 unseen performances:** velocity error 10.12 against 13.15 for flat dynamics (23% lower), correlation 0.61. With no written dynamics in the
+  score the gain is 14%.
+- **Limits:** no listening test; cautious (62% of a pianist's variation); one average loudness per piece is supplied by the user; repeats are not
+  unfolded; classical piano only; performers are not separated between training and test.
+- **Licence:** non-commercial, share-alike, because of the training data.
+
+# 2. GrooveTransformer (score track, seed 0)
 
 `models/groove_transformer_score_s0.pt`. Seed 0 was chosen in advance, not because it scored best.
 

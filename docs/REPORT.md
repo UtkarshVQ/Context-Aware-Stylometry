@@ -9,7 +9,9 @@
    (difference 0.87, 95% interval 0.21 to 1.70). Timing is 43.99 against 44.02 ms (difference -0.02, interval -0.21 to 0.12).
 4. **The transformer did not beat a small LSTM** on this task, despite nine times the parameters. It did on the reconstruction of the
    original target: 7.07 against 7.38 ms, and 7.67 against 8.19 velocity units.
-5. **The split decides the headline.** Shuffling windows across pieces makes the same model look far better.
+5. **A model that also reads the score's markings and context does much better on loudness.** Error falls 23% on the same held-out pieces,
+   against 7% for the original inputs. Boosted trees did this, not a neural network.
+6. **The split decides the headline.** Shuffling windows across pieces makes the same model look far better.
 
 The question in the title was chosen after the main results were known. The test-set numbers were fixed before that and have not changed.
 
@@ -151,22 +153,58 @@ Added on 2026-12-31, after the main results. It uses only training and validatio
 | + dynamics, hairpins, rit. and tempo words | 21.8 ± 1.5% | 1.4 ± 0.3% (0.24) | -0.7 ± 1.4% (0.33) |
 
 These models hold back 15% of the training groups for early stopping and also learn tempo, so the first row differs from the main model.
-The arms also differ in context length and direction, so the second row does not isolate the features. Validation results
-need one confirmation on the test set, with the design fixed beforehand.
+The arms also differ in context length and direction, so the second row does not isolate the features. This pilot led to the
+model below. It also misplaced the markings in two Haydn movements with unusual bar numbers, which was fixed afterwards.
+
+## The dynamics model
+
+**Method.** The target, test pieces and metric are the same as before. Tuning used five-fold cross-validation over whole composition groups,
+without the test set. The design and the conditions for success were committed before the single test run ([PROTOCOL.md](PROTOCOL.md)).
+
+![Dynamics results](../results/figures/dynamics_test.png)
+
+| Method | Velocity MAE | Gain | Main model minus this (95% interval) |
+|---|---|---|---|
+| Flat dynamics | 13.15 | | -3.03 (-4.07 to -2.13) |
+| Lookup: octave and beat position | 12.74 | 3.1% | -2.62 (-3.68 to -1.63) |
+| Lookup: marking only | 12.30 | 6.5% | -2.18 (-2.64 to -1.72) |
+| Original transformer | 12.28 ± 0.14 | 6.6% | -2.16 (-2.80 to -1.63) |
+| Lookup: marking and octave | 11.56 | 12.1% | -1.44 (-1.77 to -1.08) |
+| Transformer, every feature | 10.90 ± 0.03 | 17.1% | -0.78 (-1.14 to -0.41) |
+| Boosted trees, no markings | 10.85 ± 0.03 | 17.5% | -0.73 (-1.22 to -0.32) |
+| Linear regression, every feature | 10.72 | 18.5% | -0.60 (-0.80 to -0.45) |
+| Average of trees and transformer | 10.26 ± 0.05 | 22.0% | -0.14 (-0.30 to 0.02) |
+| **Boosted trees, every feature (main model)** | **10.12 ± 0.02** | **23.1%** | |
+
+Both conditions for success were met. Every one of the 60 test performances improved over flat dynamics and over the original transformer.
+
+**What the gain is made of.** Without any markings the trees already reach 17.5%, from chord role, metre and neighbouring notes. Markings add 5.6 points.
+For the transformer in cross-validation, adding only the markings to the original inputs took the gain from 6% to 20% with the same
+window, so the two sources overlap.
+
+**Where it helps.** The gain is 24% on the 31 performances whose score has written dynamics, and 14% on the 29 without (mostly Bach).
+
+**Against pianists.** On the 45 test performances of pieces with three or more pianists, the average of the others cuts error by 36%, the model by 23%
+and the original transformer by 6%. This reference is lower than the 50% seen on the validation pieces, so it depends a lot on the pieces.
+
+**Did tuning flatter it?** Cross-validated gain was 25.7%; the test gain is 23.1%. That is close, given an interval of roughly 16% to 31%.
+
+**What it does not show.** Lower error does not prove better sound; nobody has rated the output. Predicted loudness varies 62% as much as a pianist's,
+so it is still cautious. The average loudness of each performance is taken as given.
 
 ## Limits of this study
 
 - MAE rewards safe averages, and there are many valid ways to play a piece. A model could sound human and score badly here, or the
   reverse. **The blind listening test is built but has not been run.**
-- The features follow the original. Phrase marks, dynamics, articulation and chord or melody role are not used, so this does not show
-  that timing is unpredictable in general.
+- The first study's features follow the original, so it does not show that timing is unpredictable in general.
+- The dynamics model was tested on pieces already used to score the first study. It was not tuned on them, but they are not a fresh set.
 - Compositions are separated between splits; performers are not.
 - The grouping is cautious and sometimes joins different pieces that share figuration.
 - Aligned scores cover only part of MAESTRO, 80% of them Bach, Chopin or Beethoven.
 
 ## Next steps, in order of likely value
 
-1. Confirm the score-markings model on the test set once, with its design fixed first, then run the listening test on it.
+1. Run a listening test on the dynamics model.
 2. Predict a distribution and sample from it, instead of a single average.
 3. Model tempo with more pieces; the pilot suggests 43 training groups are too few, though that is untested.
 4. Hold out performers as well as pieces.

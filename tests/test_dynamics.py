@@ -60,6 +60,20 @@ def test_perform_keeps_time_and_varies_loudness(score, tmp_path):
     assert k == len(got) == 7 and got[0] == (0, 60, 44) and (960, 64, 74) in got
 
 
+def test_command_line_tool(score, tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    run = lambda *a: subprocess.run([sys.executable, str(root / "scripts/perform_score.py"), str(score), *map(str, a)], capture_output=True, text=True)
+    r = run(tmp_path / "o.mid")
+    assert r.returncode == 0, r.stderr
+    v = [m.velocity for m in mido.MidiFile(tmp_path / "o.mid").tracks[0] if m.type == "note_on"]
+    assert len(v) == 7 and len(set(v)) > 1
+    assert run(tmp_path / "f.mid", "--strength", 0).returncode == 0
+    assert {m.velocity for m in mido.MidiFile(tmp_path / "f.mid").tracks[0] if m.type == "note_on"} == {64}
+
+
 def test_folds_keep_groups_whole_and_balanced():
     g = np.repeat(np.arange(40), 3)
     f = folds(g, np.full(120, 100))

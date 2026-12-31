@@ -1,7 +1,7 @@
 # How much of a pianist's expression can be predicted from the score?
 
 Two pianists playing the same piece never sound identical, but they are not random either. This project measures how much
-of their loudness and timing is shared, how much of that a neural network can predict from the written notes, and how easily
+of their loudness and timing is shared, how much of that a model can predict from the score, and how easily
 such a result can go wrong.
 
 It began as a check of my own course report, which claimed a timing error of 7.55 ms. **That number turned out to be meaningless**,
@@ -18,8 +18,10 @@ and finding out why led to a better question.
    it cuts loudness error by 7% and timing error by 0.1%, which is indistinguishable from zero. A small LSTM does as well as the transformer.
 4. **Careless data splitting would have hidden this.** Mixing passages of the same pieces across training and test inflates the
    loudness gain from 7% to 35%.
+5. **Reading the score properly triples the honest gain.** With musical context and the score's own markings, a simple model cuts
+   loudness error by 23% on the same unseen pieces.
 
-Findings 1, 3 and 4 use held-out test pieces. Finding 2 and the chart use validation pieces with three or more pianists, where the
+Findings 1, 3, 4 and 5 use held-out test pieces. Finding 2 and the chart use validation pieces with three or more pianists, where the
 model's gains are 14% and 0.7%.
 
 ## Test results
@@ -38,20 +40,40 @@ timing gain is 0.02 ms (interval -0.12 to 0.21).
 
 More: [full report](docs/REPORT.md), [audit of the original](docs/PAPER_AUDIT.md), [all tables](results/TABLES.md).
 
-**In progress:** a dynamics model that also reads the score's own markings (*p*, *f*, crescendo). In a validation pilot this raised the
-loudness gain from 10% to 22%. It has not been scored on the test pieces yet.
+## The dynamics model
+
+Pianists do not play from pitch and rhythm alone; they read *p*, *f*, crescendos and accents. So the second model reads them too.
+It was tuned by cross-validation on other pieces, its design and pass mark were [written down first](docs/PROTOCOL.md), and it was
+scored on the test pieces once.
+
+![Dynamics results](results/figures/dynamics_test.png)
+
+- **Loudness error falls 23%** (13.15 to 10.12 MIDI units), against 7% for the original transformer. All 60 test performances improve.
+- **Simple won.** Boosted trees beat a transformer given the same inputs (17%).
+  Even linear regression kept up with it (18.5%), though the transformer was ahead of linear regression in cross-validation.
+- **Most of the gain is musical context** such as melody and bass roles, metre and neighbouring notes. The markings add about 6 points on top.
+- **There is room left.** On test pieces with three or more pianists, the average of the others reaches 36%; the model reaches 23%.
 
 ## Listen
 
-- Before, after and human: [audio/samples/](audio/samples/)
-- Blind test: open `listening/index.html` in a browser. To run it with other people, share the `listening` folder
+- Dynamics model, before, after and human (only loudness differs): [audio/dynamics/](audio/dynamics/)
+- First model, before, after and human: [audio/samples/](audio/samples/)
+- Blind test of the first model: open `listening/index.html` in a browser. To run it with other people, share the `listening` folder
   **without `answer_key.json`**. Then unblind the files they send back:
 
   `python scripts/analyze_listening.py "ratings_*.json"`
 
 No listening test has been run yet, so nothing here shows how the output sounds to people.
 
-## Humanise a MIDI file
+## Use it
+
+Sheet music (uncompressed MusicXML) to MIDI with predicted dynamics. Timing stays as written:
+
+```
+python scripts/perform_score.py score.musicxml out.mid --bpm 90
+```
+
+The first model, for a plain MIDI file:
 
 ```
 python scripts/humanize.py quantised.mid humanised.mid --timing 1.0 --dynamics 1.0
@@ -81,12 +103,16 @@ python scripts/clock_shift_control.py
 python scripts/analyze.py                 # tables and figures
 python scripts/pianist_agreement.py       # how much pianists agree
 python scripts/pilot_score_context.py     # score-markings pilot
+python scripts/prepare_dynamics.py        # score markings and context
+python scripts/tune_dynamics.py --simple 0   # also 1 to 4; then tune_trees.py 0 to 4, tune_dynamics.py 0/1, tune_blend.py 0/1
+python scripts/test_dynamics.py           # one test run; delete results/dynamics_test.json to repeat it
+python scripts/make_dynamics_audio.py
 python scripts/export_r.py                # CSVs for analysis/timing_eda.Rmd
 python scripts/make_audio.py              # new clips and a new answer key
 python -m pytest -q
 ```
 
-Training took 3.8 GPU-hours for 87 runs, with at most 1605 MB of GPU memory. Finished runs are skipped, so it can be
+The first study took 3.8 GPU-hours for 87 runs, with at most 1605 MB of GPU memory. Finished runs are skipped, so it can be
 stopped and restarted.
 
 ## Layout
