@@ -40,14 +40,14 @@ class Block(nn.Module):
 
 class GrooveTransformer(nn.Module):
     def __init__(self, n_cont=3, ctx=32, d=128, layers=3, heads=4, ff=512, drop=0.1,
-                 causal=True, use_pos=True, use_pitch=True):
+                 causal=True, use_pos=True, use_pitch=True, n_out=2):
         super().__init__()
         self.causal, self.use_pos = causal, use_pos
         self.enc = NoteEncoder(n_cont, d, use_pitch)
         self.pos = nn.Parameter(torch.randn(ctx, d) * 0.02)
         self.blocks = nn.ModuleList(Block(d, heads, ff, drop) for _ in range(layers))
         self.norm = nn.LayerNorm(d)
-        self.head = nn.Sequential(nn.Linear(d, 64), nn.GELU(), nn.Linear(64, 2))
+        self.head = nn.Sequential(nn.Linear(d, 64), nn.GELU(), nn.Linear(64, n_out))
 
     def forward(self, cont, pitch, valid):
         L = cont.shape[1]
@@ -64,11 +64,11 @@ class GrooveTransformer(nn.Module):
 
 
 class SmallLSTM(nn.Module):
-    def __init__(self, n_cont=3, hidden=96, **_):
+    def __init__(self, n_cont=3, hidden=96, causal=True, n_out=2, **_):
         super().__init__()
         self.enc = NoteEncoder(n_cont, 64)
-        self.rnn = nn.LSTM(64, hidden, batch_first=True)
-        self.head = nn.Linear(hidden, 2)
+        self.rnn = nn.LSTM(64, hidden, batch_first=True, bidirectional=not causal)
+        self.head = nn.Linear(hidden * (1 if causal else 2), n_out)
 
     def forward(self, cont, pitch, valid):
         return self.head(self.rnn(self.enc(cont, pitch, valid))[0])

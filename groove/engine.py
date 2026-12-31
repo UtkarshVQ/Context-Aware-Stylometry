@@ -38,6 +38,7 @@ class Config:
     lr: float = 3e-4
     wd: float = 0.01
     drop: float = 0.1
+    d: int = 128                  # transformer width
 
     def __post_init__(self):
         self.feats = tuple(self.feats) or FEATS[self.track]
@@ -78,9 +79,10 @@ def windows(off, perfs, ctx, stride, lead):
 
 def make_model(cfg: Config):
     if cfg.model == "lstm":
-        return SmallLSTM(len(cfg.feats))
+        return SmallLSTM(len(cfg.feats), causal=cfg.causal, n_out=len(cfg.targets))
     return GrooveTransformer(len(cfg.feats), cfg.ctx, causal=cfg.causal, use_pos=cfg.use_pos,
-                             use_pitch=cfg.use_pitch, drop=cfg.drop)
+                             use_pitch=cfg.use_pitch, drop=cfg.drop, d=cfg.d, ff=4 * cfg.d,
+                             n_out=len(cfg.targets))
 
 
 def geometry(cfg):
@@ -88,10 +90,13 @@ def geometry(cfg):
     return stride, (cfg.ctx - stride if cfg.causal else cfg.ctx // 4)
 
 
-def metrics(y, p, group=None):
+NAMES = {"dt": "timing", "dv": "velocity", "dv_leaky": "velocity", "tempo": "tempo"}
+
+
+def metrics(y, p, names=("timing", "velocity")):
     e = np.abs(y - p)
     out = {}
-    for j, n in enumerate(("timing", "velocity")):
+    for j, n in enumerate(names):
         k = 1e3 if n == "timing" else 1.0
         out[f"{n}_mae"] = float(e[:, j].mean(dtype=np.float64) * k)
         sp = float(p[:, j].std())
@@ -142,7 +147,8 @@ class Runner:
             I.append(i[:, sl][k])
         return torch.cat(P), torch.cat(I)
 
-    def fit(self, log=False):
+    def fit(self, log=False, score=("val", "test")):
+        """Train, keep the best validation epoch, then score the listed splits."""
         c = self.cfg
         torch.manual_seed(c.seed)
         t0 = time.time()
@@ -151,7 +157,7 @@ class Runner:
         m = make_model(c).to(self.dev)
         opt = torch.optim.AdamW(m.parameters(), c.lr, weight_decay=c.wd)
         lw = torch.tensor(c.loss_weights, device=self.dev)
-        W = {k: self.win(k) for k in ("train", "val", "test")}
+        W = {k: self.win(k) for k in dict.fromkeys(("train", "val", *score))}
         if c.random_windows:
             allw = torch.cat(list(W.values()))
             allw = allw[torch.randperm(len(allw), generator=torch.Generator().manual_seed(1000 + c.seed)).to(self.dev)]
@@ -182,13 +188,13 @@ class Runner:
         m.load_state_dict(state)
         out = {"config": asdict(c), "params": n_params(m), "best_epoch": best_ep, "epochs_run": ep, "val_history": hist}
         preds = {}
-        for sp in ("val", "test"):
+        for sp in score:
             q, i = self.predict(m, W[sp])
             i = i.cpu().numpy()
             q = (q.cpu().numpy() * self.stats["ys"] + self.stats["ym"]).astype(np.float32)
             o = np.argsort(i)
             preds[sp] = (i[o], q[o])
-            out[sp] = metrics(self.s.y[i[o]], q[o])
+            out[sp] = metrics(self.s.y[i[o]], q[o], [NAMES[k] for k in c.targets])
         out["seconds"] = time.time() - t0
         if self.dev.type == "cuda":
             out["peak_vram_mb"] = torch.cuda.max_memory_allocated() / 2**20
