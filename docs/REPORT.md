@@ -113,6 +113,34 @@ The velocity gain repeats in every split. The best timing gain is 1.3% (LSTM, sp
 | 1.5 s (main) | 44.02 | 43.99 |
 | 3 s | 66.75 | 66.78 ± 0.09 |
 
+## Follow-up: how much is there to predict? (exploratory)
+
+Added on 2026-12-31, after the main results. It uses only training and validation pieces; the test set was not scored.
+
+**Pianists agree with each other far more than the model agrees with them.** Each performance was predicted from the average of at least
+two other pianists playing the same piece ([script](../scripts/pianist_agreement.py); 9 validation pieces, 40 performances).
+
+| Error reduction against doing nothing | Main model (seed 0) | Other pianists |
+|---|---|---|
+| Note timing | 0.7% | 31% |
+| Velocity | 14% | 50% |
+| Tempo per beat | not modelled | 60% |
+
+So finding 1 is about this model and its inputs. It does not mean timing is random. Other pianists have heard the piece's
+performance tradition, so their agreement is a reference point, not a guaranteed target for a score-only model.
+
+**Richer score information helps loudness a lot, and timing and tempo little** ([script](../scripts/pilot_score_context.py); 3 seeds, all 71 validation performances).
+
+| Model inputs | Velocity gain | Timing gain (r) | Tempo gain (r) |
+|---|---|---|---|
+| Original inputs | 10.2 ± 1.7% | 0.6 ± 0.2% (0.08) | 3.3 ± 0.6% (0.28) |
+| + bar position, chord role, neighbours, past and future | 13.8 ± 0.9% | 1.3 ± 0.3% (0.20) | -2.2 ± 2.0% (0.30) |
+| + dynamics, hairpins, rit. and tempo words | 21.8 ± 1.5% | 1.4 ± 0.3% (0.24) | -0.7 ± 1.4% (0.33) |
+
+These models hold back 15% of the training groups for early stopping and also learn tempo, so the first row differs from the main model.
+The arms also differ in context length and direction, so the second row does not isolate the features. Validation results
+need one confirmation on the test set, with the design fixed beforehand.
+
 ## Limits of this study
 
 - MAE rewards safe averages, and there are many valid ways to play a piece. A model could sound human and score badly here, or the
@@ -125,7 +153,7 @@ The velocity gain repeats in every split. The best timing gain is 1.3% (LSTM, sp
 
 ## Next steps, in order of likely value
 
-1. Run the listening test. It answers the question MAE cannot.
+1. Confirm the score-markings model on the test set once, with its design fixed first, then run the listening test on it.
 2. Predict a distribution and sample from it, instead of a single average.
-3. Add score markings and voice roles; model phrase-level loudness and tempo.
+3. Model tempo with more pieces; the pilot suggests 43 training groups are too few, though that is untested.
 4. Hold out performers as well as pieces.

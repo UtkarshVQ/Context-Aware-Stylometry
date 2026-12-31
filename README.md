@@ -25,6 +25,10 @@ note-to-note timing.
   On a reconstruction of that target the transformer scores 7.07 ms and does beat the LSTM (7.38), but a control shows it is
   learning the clock, not expression.
 
+- **Follow-up (validation pieces only):** pianists agree with each other on timing far more than this model captures. Adding the
+  score's dynamics and tempo markings roughly doubled the velocity gain, from 10% to 22%
+  ([details](docs/REPORT.md#follow-up-how-much-is-there-to-predict-exploratory)).
+
 ## Listen
 
 - Before, after and human: [audio/samples/](audio/samples/)
