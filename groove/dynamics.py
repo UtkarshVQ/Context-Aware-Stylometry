@@ -57,3 +57,32 @@ def lookup(ktr, y, kte, least=50):
     g = pd.Series(y).groupby(ktr)
     t = g.median()[g.size() >= least]
     return t.reindex(kte).fillna(float(np.median(y))).to_numpy()
+
+
+def context(a, off) -> np.ndarray:
+    """Score context for the trees: neighbouring notes and local averages, never crossing performances."""
+    cols = []
+    src = {k: a[k].astype(np.float32) for k in ("height", "rtop", "log_dur", "dens", "gnext", "size")}
+    perf = np.repeat(np.arange(len(off) - 1), np.diff(off))
+    for k in ("height", "log_dur", "gnext"):
+        s = pd.Series(src[k]).groupby(perf)
+        cols += [s.shift(i).to_numpy(np.float32) - src[k] for i in (-4, -2, -1, 1, 2, 4)]
+    for k in src:
+        for w in (16, 64):
+            m = pd.Series(src[k]).groupby(perf).rolling(2 * w + 1, center=True, min_periods=1).mean().to_numpy(np.float32)
+            cols.append(m - src[k] if k == "height" else m)
+        g = pd.Series(src[k]).groupby(perf).transform("mean").to_numpy(np.float32)
+        cols.append(src[k] - g)
+    return np.stack(cols, 1)
+
+
+def tree_inputs(a, feats=FEATS, ctx=True):
+    p = a["pitch"].astype(int)
+    X = [np.stack([a[f] for f in feats], 1), np.stack([np.sin(p * np.pi / 6), np.cos(p * np.pi / 6), p], 1)]
+    return np.concatenate(X + ([context(a, a["offsets"])] if ctx else []), 1).astype(np.float32)
+
+
+def fit_trees(X, y, **kw):
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    c = dict(loss="absolute_error", max_iter=300, learning_rate=.05, max_leaf_nodes=31, min_samples_leaf=200, random_state=0)
+    return HistGradientBoostingRegressor(**{**c, **kw}).fit(X, y)

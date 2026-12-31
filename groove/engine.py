@@ -130,7 +130,8 @@ class Runner:
         return self.x[i], self.pitch[i], self.y[i], ok, i
 
     def forward(self, m, x, p, ok):
-        with torch.autocast(self.dev.type, torch.bfloat16, enabled=self.dev.type == "cuda"):
+        # bf16 forces PyTorch's slow LSTM path (18x slower), so the LSTM runs in float32
+        with torch.autocast(self.dev.type, torch.bfloat16, enabled=self.dev.type == "cuda" and self.cfg.model != "lstm"):
             return m(x, p, ok).float()
 
     @torch.no_grad()
@@ -138,7 +139,7 @@ class Runner:
         """z-scored predictions and note indices; every note exactly once."""
         m.eval()
         P, I = [], []
-        for b in w.split(4096):
+        for b in w.split(max(64, 4096 * 32 // self.cfg.ctx)):       # same notes per batch for any window
             x, p, _, ok, i = self.batch(b)
             q = self.forward(m, x, p, ok)
             sl = slice(self.lead, self.lead + self.stride)

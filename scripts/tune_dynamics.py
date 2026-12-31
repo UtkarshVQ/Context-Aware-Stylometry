@@ -1,7 +1,7 @@
 """Five-fold cross-validation over the train and validation compositions. The test set takes no part:
-its velocities are blanked before anything is fitted. Usage: tune_dynamics.py [shard/of]; --report
+its velocities are blanked before anything is fitted. Usage: tune_dynamics.py SHARD/OF | NAME FOLD | --simple FOLD | --report
 """
-import json, sys, time
+import json, subprocess, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -63,12 +63,17 @@ if __name__ == "__main__":
         tr, te = np.flatnonzero(np.isin(split, ["train", "val"])[perf]), np.flatnonzero((split == "eval")[perf])
         for k, p in simple_baselines(a, tr, te).items(): save(k, f, a, d, perf, split, te, p, {})
         sys.exit()
-    k, n = map(int, arg.split("/"))
-    for j, (f, name) in enumerate((f, name) for f in range(5) for name in GRID):
-        if j % n != k or (OUT / f"{name}_f{f}.json").exists(): continue
+    if "/" in arg:                                      # one fresh process per run, so memory never builds up
+        k, n = map(int, arg.split("/"))
+        for j, (f, name) in enumerate((f, name) for f in range(5) for name in GRID):
+            if j % n == k and not (OUT / f"{name}_f{f}.json").exists():
+                subprocess.run([sys.executable, "-u", __file__, name, str(f)], check=True)
+    else:
+        name, f = arg, int(sys.argv[2])
         a, d, perf, split = setting(f)
         c = config(name, seed=f, **GRID[name]); t = time.time()
         _, o, pr = Runner(c, Store(c, a, split, d.group.to_numpy())).fit(score=("eval",))
         i, p = pr["eval"]
+        np.save(ROOT / f"runs/cv_{name}_f{f}.npy", p[:, 0])
         save(name, f, a, d, perf, split, i, p[:, 0], {k: o[k] for k in ("best_epoch", "epochs_run", "params", "seconds")})
         print(name, f, o["best_epoch"], round(time.time() - t), "s", flush=True)

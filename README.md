@@ -62,7 +62,7 @@ python scripts/humanize.py quantised.mid humanised.mid --timing 1.0 --dynamics 1
 Tested on Windows 11, Python 3.11 and an RTX 3060 Ti (8 GB). Commands use the Windows venv path.
 
 ```
-uv venv --python 3.11 .venv
+uv venv --python 3.11 --python-preference only-managed .venv
 uv pip install --python .venv/Scripts/python.exe --index-strategy unsafe-best-match -r requirements.txt
 ```
 
