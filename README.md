@@ -126,7 +126,6 @@ stopped and restarted.
 | `MODEL_CARD.md` | intended use, limits, licence |
 | `groove/`, `scripts/`, `tests/` | code |
 | `results/` | one JSON per run, tables, figures, split assignments |
-| `analysis/timing_eda.Rmd` | R notebook (not yet run: R was not available) |
 | `listening/` | blind listening test |
 
 ## Licences
